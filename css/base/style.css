@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fredoka";
+  src: url("../../assets/fonts/fredoka.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
 :root {
   --blue: #4377bc;
   --blue-deep: #376ab2;
@@ -21,9 +35,25 @@ main {
 
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background: linear-gradient(120deg, #d8e6c8, #bcd9e0);
+  background: #dcebd0;
   min-height: 100vh;
   padding: 32px;
+}
+
+/* Rounded like the tooth */
+h1,
+h2,
+h3,
+.brand__name,
+.about__stat-num,
+.about__badge-num {
+  font-family: "Fredoka", "Inter", system-ui, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+.brand,
+.contacts-btn {
+  min-height: 44px;
 }
 
 [id] {
@@ -57,6 +87,41 @@ body {
   clip-path: inset(50%);
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: 600 17px/1.2 "Inter", system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.button--lime {
+  background: var(--lime);
+  color: #10131a;
+}
+
+.button--line {
+  background: none;
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.button--blue {
+  background: var(--blue-deep);
+  color: var(--white);
+}
+
 .demo-note {
   padding: 10px 24px;
   border-radius: 18px;
@@ -74,5 +139,8 @@ body {
   }
   body {
     padding: 16px;
+  }
+  .demo-note {
+    padding: 8px 12px;
   }
 }

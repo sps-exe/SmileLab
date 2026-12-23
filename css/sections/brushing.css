@@ -1,0 +1,62 @@
+.brushing {
+  padding: 56px;
+  border-radius: 36px;
+  background: var(--surface);
+  color: var(--text-body);
+}
+
+.brushing__title {
+  color: var(--text);
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.brushing__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 28px 40px;
+  margin-top: 28px;
+  list-style: none;
+  counter-reset: step;
+}
+
+.brushing__steps li {
+  counter-increment: step;
+}
+
+.brushing__steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 14px 14px 20px 20px;
+  background: var(--lime);
+  color: #10131a;
+  font: 600 22px "Fredoka", sans-serif;
+}
+
+.brushing__steps h3 {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.brushing__steps p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.brushing__steps .button {
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .brushing {
+    padding: 36px 24px;
+    border-radius: 26px;
+  }
+}

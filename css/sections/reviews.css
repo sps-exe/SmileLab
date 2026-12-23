@@ -3,7 +3,7 @@
   margin: 0 auto;
   background: var(--blue);
   border-radius: 36px;
-  padding: 72px 0;
+  padding: 56px 0;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -18,22 +18,6 @@
   margin: 0 auto 48px;
   padding: 0 24px;
   text-align: center;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: rise 0.7s ease forwards;
-}
-
-.reviews__eyebrow {
-  display: inline-block;
-  background: var(--lime);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 7px 16px;
-  border-radius: 999px;
-  margin-bottom: 18px;
 }
 
 .reviews__title {
@@ -50,45 +34,26 @@
   font-size: 18px;
 }
 
-/* Marquee */
-.marquee {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee__track {
-  display: flex;
-  gap: 22px;
-  width: max-content;
-  padding: 0 11px;
-  animation: scroll 36s linear infinite;
-}
-
-.marquee:hover .marquee__track,
-.marquee:focus-visible .marquee__track {
-  animation-play-state: paused;
+.reviews__grid {
+  display: grid;
+  padding-inline: clamp(16px, 4vw, 56px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
 }
 
 /* Review card */
 .review-card {
-  /* four cards must fill the widest screen or the loop shows a gap */
-  flex: 0 0 max(360px, 25vw);
   background: var(--surface);
   border-radius: 24px;
   padding: 28px 26px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
 .review-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 20px 44px rgba(20, 40, 80, 0.22);
 }
 
 .review-card__stars {
@@ -134,24 +99,4 @@
   display: block;
   color: var(--text-muted);
   font-size: 13px;
-}
-
-/* Animations */
-@keyframes scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-@keyframes rise {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee { overflow-x: auto; }
-  .marquee__track { animation: none; }
-  .review-card[aria-hidden] { display: none; }
-}
-
-@media (max-width: 560px) {
-  .review-card { flex-basis: 280px; }
 }

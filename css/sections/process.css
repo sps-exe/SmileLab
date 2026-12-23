@@ -4,8 +4,7 @@
   margin: 0 auto;
   background: var(--surface);
   border-radius: 36px;
-  padding: 72px 56px;
-  min-height: calc(100vh - 64px);
+  padding: 56px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -16,19 +15,6 @@
   max-width: 620px;
   margin: 0 auto 56px;
   text-align: center;
-}
-
-.process__eyebrow {
-  display: inline-block;
-  background: var(--lime);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 7px 16px;
-  border-radius: 999px;
-  margin-bottom: 18px;
 }
 
 .process__title {
@@ -63,12 +49,11 @@
   flex-direction: column;
   align-items: flex-start;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .process-step:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(31, 63, 115, 0.14);
   background: var(--blue);
 }
 

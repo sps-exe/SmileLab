@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmileLab — About</title>
+  <title>About | SmileLab (demo clinic)</title>
   <meta name="description" content="About SmileLab, a fictional dental clinic used for a demo website." />
   <link rel="icon" href="assets/images/tooth.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/base/style.css" />
   <link rel="stylesheet" href="css/layout/page.css" />
   <link rel="stylesheet" href="css/sections/about.css" />
   <link rel="stylesheet" href="css/layout/footer.css" />
   <link rel="stylesheet" href="css/components/chatbot.css" />
-  <link rel="stylesheet" href="css/utilities/animations.css" />
+  <link rel="stylesheet" href="css/base/motion.css" />
   <link rel="stylesheet" href="css/base/theme.css" />
   <script>
     /* Default to light; only go dark if the user previously chose it.
@@ -31,7 +29,7 @@
 </head>
 <body>
   <a href="#content" class="skip-link">Skip to content</a>
-  <aside class="demo-note" aria-label="Demo notice">Demo website. SmileLab is not a real clinic: the dentists, reviews, results and numbers are made up.</aside>
+  <aside class="demo-note" aria-label="Demo notice">SmileLab is a made-up dental clinic. Its dentists, reviews and numbers are invented.</aside>
 
   <!-- ===== page header band ===== -->
   <header class="page-top">
@@ -67,10 +65,7 @@
       </button>
 
       <a href="index.html#book" class="contacts-btn">
-        <span>Contacts</span>
-        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <span>Book a visit</span>
       </a>
     </nav>
 
@@ -93,13 +88,11 @@
 
       <!-- Right: text -->
       <div class="about__content">
-        <span class="about__eyebrow">About SmileLab</span>
-        <h1 class="about__title">Where modern dentistry meets genuine care</h1>
+        <h1 class="about__title">One small clinic, three dentists</h1>
         <p class="about__text">
-          At SmileLab, we believe every patient deserves comfortable, affordable, and
-          advanced dental care. Since 2013, we've helped thousands of patients achieve
-          healthier, more confident smiles through personalized treatment plans and
-          modern technology.
+          At SmileLab, three dentists look after whole families, from a first milk tooth to a
+          last denture. We have done this since 2013, and we tell you what a treatment costs
+          before it starts.
         </p>
 
         <ul class="about__features">
@@ -127,7 +120,7 @@
         </ul>
 
         <a href="index.html#book" class="about__cta">
-          Book a consultation
+          Book a visit
           <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -147,23 +140,18 @@
       </div>
       <div class="about__stat">
         <span class="about__stat-num">3</span>
-        <span class="about__stat-label">Dental specialists</span>
+        <span class="about__stat-label">Dentists</span>
       </div>
       <div class="about__stat">
-        <span class="about__stat-num">98%</span>
-        <span class="about__stat-label">Satisfaction rate</span>
-      </div>
-      <div class="about__stat">
-        <span class="about__stat-num">2</span>
-        <span class="about__stat-label">Clinic locations</span>
+        <span class="about__stat-num">12</span>
+        <span class="about__stat-label">Treatments</span>
       </div>
     </div>
 
     <!-- Team -->
     <div class="about__team" id="team">
       <div class="about__team-head">
-        <span class="about__eyebrow">Meet the sample team</span>
-        <h2 class="about__team-title">Specialists you can trust</h2>
+        <h2 class="about__team-title">Our three dentists</h2>
       </div>
 
       <div class="about__doctors">
@@ -172,10 +160,9 @@
           <div class="doctor-card__photo" aria-hidden="true">AS</div>
           <h3 class="doctor-card__name">Dr. Aarav Sharma</h3>
           <span class="doctor-card__qual">MDS, Prosthodontics</span>
-          <span class="doctor-card__role">Cosmetic &amp; Implant Dentist · 12+ yrs</span>
+          <span class="doctor-card__role">Cosmetic &amp; Implant Dentist, 12+ years</span>
           <p class="doctor-card__bio">
-            Specializes in cosmetic dentistry, dental implants, and smile makeovers —
-            with thousands of patients treated using modern, patient-focused care.
+            Specializes in cosmetic dentistry, dental implants, and smile makeovers.
           </p>
         </article>
 
@@ -184,10 +171,10 @@
           <div class="doctor-card__photo" aria-hidden="true">PM</div>
           <h3 class="doctor-card__name">Dr. Priya Mehta</h3>
           <span class="doctor-card__qual">BDS</span>
-          <span class="doctor-card__role">General &amp; Pediatric Dentist · 8+ yrs</span>
+          <span class="doctor-card__role">General &amp; Pediatric Dentist, 8+ years</span>
           <p class="doctor-card__bio">
-            Gentle, reassuring care for the whole family — from routine checkups to
-            anxious first-timers and our youngest patients.
+            Gentle, reassuring care for the whole family, from routine checkups to
+            anxious first-timers and small children.
           </p>
         </article>
 
@@ -196,9 +183,9 @@
           <div class="doctor-card__photo" aria-hidden="true">KN</div>
           <h3 class="doctor-card__name">Dr. Kabir Nair</h3>
           <span class="doctor-card__qual">MDS, Endodontics</span>
-          <span class="doctor-card__role">Root Canal Specialist · 9+ yrs</span>
+          <span class="doctor-card__role">Root Canal Specialist, 9+ years</span>
           <p class="doctor-card__bio">
-            Expert in single-sitting, pain-free root canal treatments and saving
+            Expert in single-sitting, pain-free root canal treatment and saving
             teeth that other clinics would extract.
           </p>
         </article>
@@ -233,7 +220,7 @@
           SmileLab
         </a>
         <p class="footer__tagline">
-          Modern, gentle dental care — helping your whole family smile with confidence.
+          Gentle dental care for the whole family.
         </p>
       </div>
 
@@ -257,10 +244,10 @@
       <!-- Contact -->
       <div class="footer__col">
         <h2 class="footer__heading">Get in touch</h2>
-        <p class="footer__contact">123 Bright Avenue, Suite 200<br />Springfield</p>
-        <p class="footer__contact">(555) 123-4567</p>
+        <p class="footer__contact">12 Bright Avenue<br />Pune, India</p>
+        <p class="footer__contact">+91 00000 00000</p>
         <p class="footer__contact">hello@smilelab.example</p>
-        <p class="footer__hours">Mon–Fri 8am–6pm · Sat 9am–2pm</p>
+        <p class="footer__hours">Monday to Friday, 8 am to 6 pm<br />Saturday, 9 am to 2 pm</p>
       </div>
     </div>
 
@@ -330,7 +317,6 @@
     </button>
   </div>
 
-  <script src="js/utils/reveal.js" defer></script>
   <script src="js/components/replies.js" defer></script>
   <script src="js/components/chatbot.js" defer></script>
   <script src="js/core/theme.js" defer></script>

@@ -46,6 +46,14 @@
     }
   });
 
+  const heroButtons = document.querySelector(".hero__buttons");
+  if (heroButtons && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      root.classList.toggle("chatbot--waiting", entries[entries.length - 1].isIntersecting);
+      // The tall margin counts everything below the screen as in view too, so only scrolling past ends the wait.
+    }, { rootMargin: "0px 0px 9999px 0px" }).observe(heroButtons);
+  }
+
   // --- Message helpers ---
   function scrollToBottom() {
     messages.scrollTop = messages.scrollHeight;

@@ -3,15 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmileLab — Modern Dental Care</title>
+  <title>SmileLab, a dental clinic (demo)</title>
   <meta name="description" content="Demo website for SmileLab, a fictional dental clinic: services, sample results, FAQ and a booking form." />
   <link rel="icon" href="assets/images/tooth.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/base/style.css" />
   <link rel="stylesheet" href="css/sections/hero.css" />
-  <link rel="stylesheet" href="css/sections/about.css" />
+  <link rel="stylesheet" href="css/sections/brushing.css" />
   <link rel="stylesheet" href="css/sections/services.css" />
   <link rel="stylesheet" href="css/sections/process.css" />
   <link rel="stylesheet" href="css/sections/gallery.css" />
@@ -20,7 +18,7 @@
   <link rel="stylesheet" href="css/sections/cta.css" />
   <link rel="stylesheet" href="css/layout/footer.css" />
   <link rel="stylesheet" href="css/components/chatbot.css" />
-  <link rel="stylesheet" href="css/utilities/animations.css" />
+  <link rel="stylesheet" href="css/base/motion.css" />
   <link rel="stylesheet" href="css/base/theme.css" />
   <script>
     /* Default to light; only go dark if the user previously chose it.
@@ -33,11 +31,14 @@
       } catch (e) {}
     })();
   </script>
-  <noscript><style>.chatbot, .theme-toggle { display: none; }</style></noscript>
+  <noscript><style>
+    .chatbot, .theme-toggle, .tooth__brush, .hero__meter, .hero__status, #brushAuto, .tooth .face--sad { display: none !important; }
+    .tooth .face--happy { display: block; }
+  </style></noscript>
 </head>
 <body>
   <a href="#content" class="skip-link">Skip to content</a>
-  <aside class="demo-note" aria-label="Demo notice">Demo website. SmileLab is not a real clinic: the dentists, reviews, results and numbers are made up.</aside>
+  <aside class="demo-note" aria-label="Demo notice">SmileLab is a made-up dental clinic. Its dentists, reviews and numbers are invented.</aside>
 
   <!-- ===== hero ===== -->
   <main>
@@ -75,134 +76,81 @@
       </button>
 
       <a href="#book" class="contacts-btn">
-        <span>Contacts</span>
-        <svg class="contacts-btn__arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <span>Book a visit</span>
       </a>
     </header>
 
     <!-- Hero body -->
     <div class="hero__grid" id="content" tabindex="-1">
-      <!-- Left column -->
-      <section class="hero__left">
-        <h1 class="heading-block__title">
-          Restore<br />
-          Your True<br />
-          Smile
-          <span class="avatar-stack" aria-hidden="true">
-            <span class="avatar-stack__img">OB</span>
-            <span class="avatar-stack__img">ML</span>
-            <span class="avatar-stack__count">+2k</span>
-          </span>
-        </h1>
-
-        <p class="heading-block__subtitle">
-          Using <strong>advanced technology</strong>, we deliver comprehensive
-          treatments for a healthy, <strong>confident smile.</strong>
+      <div class="hero__words">
+        <h1 class="hero__title">Brush this tooth until it grins</h1>
+        <p class="hero__text">
+          SmileLab is a dental clinic for the whole family. Brushing is your half of the work.
+          The other half is a visit to us.
         </p>
+      </div>
 
-        <div class="stat-card">
-          <span class="stat-card__value">98%</span>
-          <span class="stat-card__label">loyal dental<br />patients</span>
-        </div>
-      </section>
-
-      <!-- Right column -->
-      <section class="hero__right">
-        <figure class="hero-image">
-          <img class="hero-image__img" src="assets/images/tooth.svg" alt="" />
-        </figure>
-
-        <a href="#book" class="badge" aria-label="Book your consultation">
-          <svg class="badge__text" viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <path id="badgeCircle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
-            </defs>
-            <text>
-              <textPath href="#badgeCircle" startOffset="0">
-                BOOK YOUR CONSULTATION • BOOK YOUR CONSULTATION •
-              </textPath>
-            </text>
+      <div class="hero__play">
+        <!-- Pointer, arrow keys and the button below all move the same brush. -->
+        <div class="tooth" id="tooth" data-mood="sad" tabindex="0" role="application" aria-label="Dirty tooth. Use the arrow keys to brush it." aria-describedby="brushStatus">
+          <svg class="tooth__body" viewBox="0 0 400 440" aria-hidden="true">
+            <path id="toothShape" fill="#fff" d="M200 28C150 28 96 56 78 116C62 168 78 214 96 252C112 286 120 320 128 360C134 392 146 416 164 416C184 416 188 384 192 352C195 326 197 308 200 308C203 308 205 326 208 352C212 384 216 416 236 416C254 416 266 392 272 360C280 320 288 286 304 252C322 214 338 168 322 116C304 56 250 28 200 28Z" />
+            <path fill="#dbe6f5" d="M322 116C338 168 322 214 304 252C288 286 280 320 272 360C266 392 254 416 236 416C226 416 220 406 216 390C232 396 244 376 250 346C258 306 268 276 282 244C300 200 306 150 292 100C286 80 276 62 262 48C290 60 312 84 322 116Z" />
           </svg>
-          <span class="badge__arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6 18L18 6M18 6H8M18 6V16" stroke="#10131a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-        </a>
-      </section>
+          <canvas class="tooth__stain" id="toothStain" width="800" height="880" aria-hidden="true"></canvas>
+          <svg class="tooth__face" viewBox="0 0 400 440" aria-hidden="true" fill="none" stroke="#10131a" stroke-width="8" stroke-linecap="round">
+            <g class="face face--sad"><path d="M138 158l34 10M262 158l-34 10" /><circle cx="158" cy="186" r="8" fill="#10131a" /><circle cx="242" cy="186" r="8" fill="#10131a" /><path d="M170 244q30-24 60 0" /></g>
+            <g class="face face--soso"><circle cx="158" cy="180" r="9" fill="#10131a" /><circle cx="242" cy="180" r="9" fill="#10131a" /><path d="M170 234h60" /></g>
+            <g class="face face--happy"><path d="M142 184q16-22 32 0M226 184q16-22 32 0" /><path d="M150 214h100q-4 48-50 48t-50-48z" fill="#10131a" /><path d="M160 219h80v12h-80z" fill="#fff" stroke="none" /><circle cx="122" cy="214" r="13" fill="#ffb3a7" stroke="none" /><circle cx="278" cy="214" r="13" fill="#ffb3a7" stroke="none" /></g>
+          </svg>
+          <svg class="tooth__stars" viewBox="0 0 400 440" aria-hidden="true" fill="#c9f24d"><path d="M50 60l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" /><path d="M352 46l6 17 17 6-17 6-6 17-6-17-17-6 17-6z" /><path d="M58 310l7 20 20 7-20 7-7 20-7-20-20-7 20-7z" /></svg>
+          <svg class="tooth__brush" id="toothBrush" viewBox="0 0 220 80" aria-hidden="true">
+            <path d="M66 26h140a12 12 0 0 1 0 24H96z" fill="#c9f24d" stroke="#10131a" stroke-width="5" stroke-linejoin="round" />
+            <rect x="6" y="22" width="78" height="20" rx="8" fill="#c9f24d" stroke="#10131a" stroke-width="5" />
+            <path d="M12 42h66v26H12z" fill="#fff" stroke="#10131a" stroke-width="5" stroke-linejoin="round" /><path d="M28 44v22M45 44v22M62 44v22" stroke="#4377bc" stroke-width="5" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero__controls">
+        <label class="hero__meter"><span>Clean: <b id="brushPercent">0%</b></span>
+          <progress id="brushMeter" max="100" value="0"></progress>
+        </label>
+        <p class="hero__status" id="brushStatus" role="status">Brush side to side over the tooth.</p>
+        <div class="hero__buttons">
+          <a href="#book" class="button button--lime">Book a visit</a>
+          <button class="button button--line" id="brushAuto" type="button">Brush it for me</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ===== about ===== -->
-  <section class="about" id="about">
-    <!-- Intro row -->
-    <div class="about__intro">
-      <!-- Left: visual -->
-      <div class="about__visual">
-        <div class="about__image">
-          <img src="assets/images/tooth.svg" alt="Stylized tooth" />
-        </div>
-        <div class="about__badge">
-          <span class="about__badge-num">12+</span>
-          <span class="about__badge-label">years of<br />experience</span>
-        </div>
-      </div>
-
-      <!-- Right: text -->
-      <div class="about__content">
-        <span class="about__eyebrow">About SmileLab</span>
-        <h2 class="about__title">Where modern dentistry meets genuine care</h2>
-        <p class="about__text">
-          At SmileLab, we believe every patient deserves comfortable, affordable, and
-          advanced dental care. Since 2013, we've helped thousands of patients achieve
-          healthier, more confident smiles through personalized treatment plans and
-          modern technology.
-        </p>
-
-        <a href="about.html" class="about__cta">
-          More about us
-          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- Stats band -->
-    <div class="about__stats">
-      <div class="about__stat">
-        <span class="about__stat-num">15,000+</span>
-        <span class="about__stat-label">Patients treated</span>
-      </div>
-      <div class="about__stat">
-        <span class="about__stat-num">12+</span>
-        <span class="about__stat-label">Years experience</span>
-      </div>
-      <div class="about__stat">
-        <span class="about__stat-num">3</span>
-        <span class="about__stat-label">Dental specialists</span>
-      </div>
-      <div class="about__stat">
-        <span class="about__stat-num">98%</span>
-        <span class="about__stat-label">Satisfaction rate</span>
-      </div>
-      <div class="about__stat">
-        <span class="about__stat-num">2</span>
-        <span class="about__stat-label">Clinic locations</span>
-      </div>
-    </div>
-
+  <!-- ===== what the brushing did ===== -->
+  <section class="brushing" aria-labelledby="brushingTitle">
+    <h2 class="brushing__title" id="brushingTitle">What your brushing did</h2>
+    <ol class="brushing__steps">
+      <li>
+        <h3>It rubbed off soft film</h3>
+        <p id="brushSpots">The yellow film is what builds up between two brushings. This page cuts it into small spots and counts each one the brush touches.</p>
+      </li>
+      <li>
+        <h3>It took time</h3>
+        <p id="brushTime">Dentists advise two minutes, twice a day. Shared over 28 teeth, that is about 4 seconds for each tooth.</p>
+      </li>
+      <li>
+        <h3>It cannot do everything</h3>
+        <p>Film that stays for a few days turns hard. That is tartar, and no brush removes it. A dentist scrapes it off at a checkup.</p>
+        <a href="?service=Routine%20Checkups#book" data-service="Routine Checkups" class="button button--blue">Book a checkup</a>
+      </li>
+    </ol>
   </section>
 
   <!-- ===== services ===== -->
   <section class="services" id="services">
     <div class="services__head">
-      <span class="services__eyebrow">Our Services</span>
-      <h2 class="services__title">Comprehensive dental care</h2>
+      <h2 class="services__title">What we do most</h2>
       <p class="services__subtitle">
-        From routine checkups to advanced restoration — everything your smile needs, under one roof.
+        Four of our twelve treatments.
       </p>
     </div>
 
@@ -216,7 +164,7 @@
         </span>
         <h3 class="service-card__title">Teeth Whitening</h3>
         <p class="service-card__text">Brighten your smile by several shades with safe, professional-grade whitening.</p>
-        <a href="services.html#whitening" class="service-card__link" aria-label="Learn more about teeth whitening">Learn more →</a>
+        <a href="services.html#whitening" class="service-card__link" aria-label="Learn more about teeth whitening">Read more</a>
       </article>
 
       <!-- Card 2 -->
@@ -227,8 +175,8 @@
           </svg>
         </span>
         <h3 class="service-card__title">Dental Implants</h3>
-        <p class="service-card__text">Permanent, natural-looking replacements for missing teeth that last a lifetime.</p>
-        <a href="services.html#implants" class="service-card__link" aria-label="Learn more about dental implants">Learn more →</a>
+        <p class="service-card__text">Permanent, natural-looking replacements for missing teeth that can last for decades.</p>
+        <a href="services.html#implants" class="service-card__link" aria-label="Learn more about dental implants">Read more</a>
       </article>
 
       <!-- Card 3 -->
@@ -240,7 +188,7 @@
         </span>
         <h3 class="service-card__title">Orthodontics</h3>
         <p class="service-card__text">Straighten and align your teeth with modern braces and clear aligners.</p>
-        <a href="services.html#orthodontics" class="service-card__link" aria-label="Learn more about orthodontics">Learn more →</a>
+        <a href="services.html#orthodontics" class="service-card__link" aria-label="Learn more about orthodontics">Read more</a>
       </article>
 
       <!-- Card 4 -->
@@ -252,13 +200,13 @@
         </span>
         <h3 class="service-card__title">Routine Checkups</h3>
         <p class="service-card__text">Preventive cleanings and exams to keep your teeth and gums healthy year-round.</p>
-        <a href="services.html#checkups" class="service-card__link" aria-label="Learn more about routine checkups">Learn more →</a>
+        <a href="services.html#checkups" class="service-card__link" aria-label="Learn more about routine checkups">Read more</a>
       </article>
 
     </div>
 
     <a href="services.html" class="services__cta">
-      View all services
+      See all twelve
       <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
@@ -268,10 +216,9 @@
   <!-- ===== process ===== -->
   <section class="process" id="process">
     <div class="process__head">
-      <span class="process__eyebrow">How It Works</span>
-      <h2 class="process__title">Your journey to a brighter smile</h2>
+      <h2 class="process__title">How a visit goes</h2>
       <p class="process__subtitle">
-        Four simple steps from first call to final reveal — no stress, no surprises.
+        Four steps, and you know the price before the third.
       </p>
     </div>
 
@@ -286,7 +233,7 @@
           </svg>
         </span>
         <h3 class="process-step__title">Book</h3>
-        <p class="process-step__text">Pick a time online or call us — appointments that fit your schedule.</p>
+        <p class="process-step__text">Choose a treatment and a day in the form below.</p>
       </article>
 
       <!-- Step 2 -->
@@ -299,7 +246,7 @@
           </svg>
         </span>
         <h3 class="process-step__title">Consult</h3>
-        <p class="process-step__text">Meet your dentist for an exam and a clear, honest treatment plan.</p>
+        <p class="process-step__text">Meet your dentist for an exam. You get a written plan with the price.</p>
       </article>
 
       <!-- Step 3 -->
@@ -312,7 +259,7 @@
           </svg>
         </span>
         <h3 class="process-step__title">Treat</h3>
-        <p class="process-step__text">Relax through gentle, expert care using the latest dental technology.</p>
+        <p class="process-step__text">We numb the area first and stop whenever you raise a hand.</p>
       </article>
 
       <!-- Step 4 -->
@@ -325,7 +272,7 @@
           </svg>
         </span>
         <h3 class="process-step__title">Smile</h3>
-        <p class="process-step__text">Walk out with a healthier, brighter smile — and the confidence to show it.</p>
+        <p class="process-step__text">You leave with the date of your next checkup.</p>
       </article>
     </div>
   </section>
@@ -333,8 +280,7 @@
   <!-- ===== gallery ===== -->
   <section class="gallery" id="gallery">
     <div class="gallery__head">
-      <span class="gallery__eyebrow">Before &amp; After</span>
-      <h2 class="gallery__title">Small changes, big smiles</h2>
+      <h2 class="gallery__title">What a treatment changes</h2>
       <p class="gallery__subtitle">
         Drawings of what each treatment does. They are illustrations, not patient results.
       </p>
@@ -404,14 +350,11 @@
   <!-- ===== reviews ===== -->
   <section class="reviews" id="reviews">
     <div class="reviews__head">
-      <span class="reviews__eyebrow">Reviews</span>
-      <h2 class="reviews__title">Loved by 2,000+ patients</h2>
+      <h2 class="reviews__title">What patients might say</h2>
       <p class="reviews__subtitle">Sample reviews written for this demo, not real patients.</p>
     </div>
 
-    <div class="marquee" tabindex="0" role="region" aria-label="Sample reviews">
-      <div class="marquee__track">
-        <!-- set A -->
+    <div class="reviews__grid">
         <article class="review-card">
           <div class="review-card__stars" role="img" aria-label="5 out of 5">★★★★★</div>
           <p class="review-card__text">Honestly the best dental experience I've had. Painless, fast, and my smile looks incredible.</p>
@@ -459,66 +402,15 @@
             </div>
           </div>
         </article>
-
-        <!-- set B (duplicate for seamless loop) -->
-        <article class="review-card" aria-hidden="true">
-          <div class="review-card__stars">★★★★★</div>
-          <p class="review-card__text">Honestly the best dental experience I've had. Painless, fast, and my smile looks incredible.</p>
-          <div class="review-card__person">
-            <span class="review-card__avatar" aria-hidden="true">OB</span>
-            <div>
-              <span class="review-card__name">Olivia Bennett</span>
-              <span class="review-card__role">Whitening patient</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="review-card" aria-hidden="true">
-          <div class="review-card__stars">★★★★★</div>
-          <p class="review-card__text">Got implants here after years of avoiding dentists. The team made me feel completely at ease.</p>
-          <div class="review-card__person">
-            <span class="review-card__avatar" aria-hidden="true">ML</span>
-            <div>
-              <span class="review-card__name">Marcus Lee</span>
-              <span class="review-card__role">Implant patient</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="review-card" aria-hidden="true">
-          <div class="review-card__stars">★★★★★</div>
-          <p class="review-card__text">My kids actually look forward to checkups now. Friendly staff and a spotless clinic.</p>
-          <div class="review-card__person">
-            <span class="review-card__avatar" aria-hidden="true">PS</span>
-            <div>
-              <span class="review-card__name">Priya Sharma</span>
-              <span class="review-card__role">Family plan</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="review-card" aria-hidden="true">
-          <div class="review-card__stars">★★★★★</div>
-          <p class="review-card__text">The aligners fixed my smile in months. Booking and follow-ups were effortless.</p>
-          <div class="review-card__person">
-            <span class="review-card__avatar" aria-hidden="true">SR</span>
-            <div>
-              <span class="review-card__name">Sofia Rossi</span>
-              <span class="review-card__role">Ortho patient</span>
-            </div>
-          </div>
-        </article>
-      </div>
     </div>
   </section>
 
   <!-- ===== faq ===== -->
   <section class="faq" id="faq">
     <div class="faq__head">
-      <span class="faq__eyebrow">FAQ</span>
       <h2 class="faq__title">Questions, answered</h2>
       <p class="faq__subtitle">
-        Everything you might want to know before your first visit to SmileLab.
+        Before your first visit.
       </p>
     </div>
 
@@ -529,7 +421,7 @@
           <span class="faq-item__icon" aria-hidden="true"></span>
         </summary>
         <p class="faq-item__a">
-          Yes — we work with most major insurance providers and handle the paperwork for you. We also offer flexible in-house payment plans for treatments not fully covered.
+          Yes. We work with most major insurance providers and handle the paperwork for you. We also offer flexible in-house payment plans for treatments not fully covered.
         </p>
       </details>
 
@@ -569,7 +461,7 @@
           <span class="faq-item__icon" aria-hidden="true"></span>
         </summary>
         <p class="faq-item__a">
-          Yes — our pediatric care is gentle and kid-friendly, designed to make young patients feel relaxed and build healthy habits early.
+          Yes. Our pediatric care is gentle and kid-friendly, designed to make young patients feel relaxed and build healthy habits early.
         </p>
       </details>
 
@@ -579,7 +471,7 @@
           <span class="faq-item__icon" aria-hidden="true"></span>
         </summary>
         <p class="faq-item__a">
-          Call us right away — we reserve same-day slots for emergencies like severe pain, broken teeth, or trauma, so you're never left waiting in pain.
+          SmileLab is a demo and cannot treat you. If this is real, go to a local dentist or emergency service now. Severe swelling, or bleeding that does not stop, cannot wait.
         </p>
       </details>
     </div>
@@ -590,10 +482,9 @@
     <div class="cta__panel">
       <!-- Left: pitch -->
       <div class="cta__intro">
-        <span class="cta__eyebrow">Book Your Visit</span>
-        <h2 class="cta__title">Ready for your best smile yet?</h2>
+        <h2 class="cta__title">Book a visit</h2>
         <p class="cta__text">
-          Schedule a consultation in under a minute. Tell us what you need and which day suits you.
+          Tell us what you need and which day suits you. We check the day against our opening hours.
         </p>
         <ul class="cta__perks">
           <li class="cta__perk">
@@ -602,7 +493,7 @@
                 <path d="M5 12l4 4 10-10" stroke="#10131a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            Same-week appointments available
+            Monday to Friday 8 to 6, Saturday 9 to 2
           </li>
           <li class="cta__perk">
             <span class="cta__perk-icon" aria-hidden="true">
@@ -610,7 +501,7 @@
                 <path d="M5 12l4 4 10-10" stroke="#10131a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            No-obligation first consultation
+            You know the price before we start
           </li>
           <li class="cta__perk">
             <span class="cta__perk-icon" aria-hidden="true">
@@ -625,44 +516,53 @@
 
       <!-- Right: form -->
       <!-- method="dialog" keeps the browser from sending the form if booking.js never loads -->
-      <form class="cta__form" id="bookingForm" method="dialog">
-        <h3 class="cta__form-title">Request an appointment</h3>
+      <form class="cta__form" id="bookingForm" method="dialog" novalidate>
+        <h3 class="cta__form-title">Your request</h3>
 
         <div class="cta__field">
           <label class="cta__label" for="cta-name">Full name</label>
-          <input class="cta__input" id="cta-name" name="name" type="text" placeholder="Jane Doe" pattern=".*\S.*" title="Enter your name" maxlength="80" autocomplete="name" required />
+          <input class="cta__input" id="cta-name" name="name" type="text" placeholder="Riya Kulkarni" maxlength="80" autocomplete="name" aria-describedby="cta-name-error" required />
+          <p class="cta__error" id="cta-name-error"></p>
         </div>
 
         <div class="cta__field">
           <label class="cta__label" for="cta-phone">Phone number</label>
-          <input class="cta__input" id="cta-phone" name="phone" type="tel" placeholder="(555) 123-4567" pattern="[0-9+\(\)\-\s.]{7,20}" title="Enter 7 to 20 digits. Spaces, dots, brackets, + and - are fine" autocomplete="tel" required />
+          <input class="cta__input" id="cta-phone" name="phone" type="tel" placeholder="98765 43210" autocomplete="tel" aria-describedby="cta-phone-error" required />
+          <p class="cta__error" id="cta-phone-error"></p>
         </div>
 
         <div class="cta__field">
           <label class="cta__label" for="cta-service">Service</label>
-          <select class="cta__input cta__select" id="cta-service" name="service">
-            <option value="">Select a service…</option>
-            <option>Routine Checkup</option>
+          <select class="cta__input cta__select" id="cta-service" name="service" aria-describedby="cta-service-error" required>
+            <option value="">Choose a treatment</option>
+            <option>Routine Checkups</option>
             <option>Teeth Whitening</option>
             <option>Dental Implants</option>
-            <option>Orthodontics / Aligners</option>
-            <option>Emergency Care</option>
-            <option>Other</option>
+            <option>Orthodontics</option>
+            <option>Root Canal Therapy</option>
+            <option>Crowns and Bridges</option>
+            <option>Porcelain Veneers</option>
+            <option>Gum Disease Treatment</option>
+            <option>Pediatric Dentistry</option>
+            <option>Wisdom Tooth Removal</option>
+            <option>Dentures</option>
+            <option>Not sure yet</option>
           </select>
+          <p class="cta__error" id="cta-service-error"></p>
         </div>
 
         <div class="cta__field">
           <label class="cta__label" for="cta-date">Preferred date</label>
-          <input class="cta__input" id="cta-date" name="date" type="date" />
+          <input class="cta__input" id="cta-date" name="date" type="date" aria-describedby="cta-date-error" required />
+          <p class="cta__error" id="cta-date-error"></p>
         </div>
 
         <button class="cta__submit" type="submit">
-          Book My Appointment
-          <span class="cta__submit-arrow" aria-hidden="true">→</span>
+          Check my request
         </button>
 
-        <p class="cta__result" id="bookingResult" role="status"></p>
-        <p class="cta__note">This is a demo form. Nothing you type is sent or saved.</p>
+        <div class="cta__result" id="bookingResult" role="status" tabindex="-1"></div>
+        <p class="cta__note">Nothing you type is sent or saved. No visit is booked.</p>
       </form>
     </div>
   </section>
@@ -683,7 +583,7 @@
           SmileLab
         </a>
         <p class="footer__tagline">
-          Modern, gentle dental care — helping your whole family smile with confidence.
+          Gentle dental care for the whole family.
         </p>
       </div>
 
@@ -707,10 +607,10 @@
       <!-- Contact -->
       <div class="footer__col">
         <h2 class="footer__heading">Get in touch</h2>
-        <p class="footer__contact">123 Bright Avenue, Suite 200<br />Springfield</p>
-        <p class="footer__contact">(555) 123-4567</p>
+        <p class="footer__contact">12 Bright Avenue<br />Pune, India</p>
+        <p class="footer__contact">+91 00000 00000</p>
         <p class="footer__contact">hello@smilelab.example</p>
-        <p class="footer__hours">Mon–Fri 8am–6pm · Sat 9am–2pm</p>
+        <p class="footer__hours">Monday to Friday, 8 am to 6 pm<br />Saturday, 9 am to 2 pm</p>
       </div>
     </div>
 
@@ -721,7 +621,7 @@
   </footer>
 
   <!-- ===== chatbot ===== -->
-  <div class="chatbot" id="chatbot">
+  <div class="chatbot chatbot--waiting" id="chatbot">
     <!-- Chat panel -->
     <div class="chatbot__panel" id="chatbotPanel" role="dialog" aria-label="SmileLab chat assistant">
       <!-- Header -->
@@ -784,9 +684,9 @@
     </button>
   </div>
 
-  <script src="js/utils/reveal.js" defer></script>
   <script src="js/components/replies.js" defer></script>
   <script src="js/components/chatbot.js" defer></script>
+  <script src="js/components/brush.js" defer></script>
   <script src="js/components/booking.js" defer></script>
   <script src="js/core/theme.js" defer></script>
 </body>

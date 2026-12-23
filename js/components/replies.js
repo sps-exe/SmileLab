@@ -18,7 +18,7 @@ const REPLIES = [
   ],
   [
     /\b(where|address|location|located|directions|phone|email|contact)\b/,
-    "You'll find us at 123 Bright Avenue, Suite 200, Springfield. The address, phone and email are all made up for this demo.",
+    "You'll find us at 12 Bright Avenue, Pune. The address, phone and email are all made up for this demo.",
   ],
   [
     /\b(child|children|kids?|son|daughter|baby)\b/,
