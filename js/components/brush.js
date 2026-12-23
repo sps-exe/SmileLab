@@ -48,7 +48,7 @@ if (typeof document !== "undefined") {
     const spots = makeSpots((x, y) => paint.isPointInPath(shape, x, y));
     const START = { x: 330, y: 330 };
 
-    let at, done, startedAt, timer;
+    let at, done, brushed, lastRub, timer;
 
     function drawStain() {
       paint.setTransform(1, 0, 0, 1, 0, 0);
@@ -94,7 +94,10 @@ if (typeof document !== "undefined") {
 
     function rub(point) {
       if (done) return;
-      startedAt = startedAt || performance.now();
+      // Pauses do not count as brushing.
+      const now = performance.now();
+      if (now - lastRub < 1000) brushed += now - lastRub;
+      lastRub = now;
       for (const p of strokePoints(at, point)) {
         rubSpots(spots, p.x, p.y);
         paint.beginPath();
@@ -108,7 +111,7 @@ if (typeof document !== "undefined") {
 
     function finish() {
       const rubbed = spots.filter((spot) => spot.gone).length;
-      const seconds = Math.max(1, Math.round((performance.now() - startedAt) / 1000));
+      const seconds = Math.max(1, Math.round(brushed / 1000));
       done = true;
       stopAuto();
       paint.clearRect(0, 0, 400, 440);
@@ -127,7 +130,8 @@ if (typeof document !== "undefined") {
     function reset() {
       stopAuto();
       done = false;
-      startedAt = 0;
+      brushed = 0;
+      lastRub = -Infinity;
       for (const spot of spots) spot.gone = false;
       auto.textContent = "Brush it for me";
       status.textContent = "Brush side to side over the tooth.";

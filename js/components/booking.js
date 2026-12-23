@@ -27,15 +27,24 @@ function isPhone(text) {
   return /^(\+91|0)?[6-9]\d{9}$/.test(phone);
 }
 
+// The day and hour in Pune, wherever the visitor is. The Swedish format is YYYY-MM-DD HH:MM:SS.
+function clinicNow(now = new Date()) {
+  const text = now.toLocaleString("sv-SE", { timeZone: "Asia/Kolkata" });
+  return { today: text.slice(0, 10), hour: Number(text.slice(11, 13)) };
+}
+
 // Dates are YYYY-MM-DD, so they compare as text.
-function checkBooking(request, today) {
+function checkBooking(request, { today, hour }) {
+  const nextYear = Number(today.slice(0, 4)) + 1 + today.slice(4);
   const errors = {};
   if (!request.name.trim()) errors.name = "Write your name.";
   if (!isPhone(request.phone)) errors.phone = "Write a mobile number with 10 digits, or + and the country code.";
   if (!DENTISTS[request.service]) errors.service = "Choose a treatment, or \"Not sure yet\".";
   if (!request.date) errors.date = "Choose a day.";
   else if (request.date < today) errors.date = "This day has passed.";
+  else if (request.date > nextYear) errors.date = "Choose a day within the next year.";
   else if (dayOf(request.date) === 0) errors.date = "We are closed on Sundays. Choose Monday to Saturday.";
+  else if (request.date === today && hour >= (dayOf(today) === 6 ? 14 : 18)) errors.date = "We have closed for today. Choose another day.";
   return errors;
 }
 
@@ -49,7 +58,7 @@ function explainBooking(request) {
   ];
 }
 
-if (typeof module !== "undefined") module.exports = { DENTISTS, checkBooking, explainBooking, isPhone };
+if (typeof module !== "undefined") module.exports = { DENTISTS, checkBooking, clinicNow, explainBooking, isPhone };
 
 if (typeof document !== "undefined") {
   (function () {
@@ -58,8 +67,6 @@ if (typeof document !== "undefined") {
     const form = document.getElementById("bookingForm");
     const result = document.getElementById("bookingResult");
     const fields = form.elements;
-    // en-CA formats a local date as YYYY-MM-DD, which is what date inputs use.
-    const today = () => new Date().toLocaleDateString("en-CA");
 
     function setError(name, text) {
       document.getElementById("cta-" + name + "-error").textContent = text || "";
@@ -70,7 +77,7 @@ if (typeof document !== "undefined") {
       if (DENTISTS[service]) fields.service.value = service;
     }
 
-    fields.date.min = today();
+    fields.date.min = clinicNow().today;
     choose(new URLSearchParams(location.search).get("service"));
     document.querySelectorAll("a[data-service]").forEach(function (link) {
       link.addEventListener("click", function (event) {
@@ -88,7 +95,7 @@ if (typeof document !== "undefined") {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       const request = Object.fromEntries(new FormData(form));
-      const errors = checkBooking(request, today());
+      const errors = checkBooking(request, clinicNow());
       for (const name of ["name", "phone", "service", "date"]) setError(name, errors[name]);
       result.replaceChildren();
       const first = Object.keys(errors)[0];

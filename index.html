@@ -32,7 +32,7 @@
     })();
   </script>
   <noscript><style>
-    .chatbot, .theme-toggle, .tooth__brush, .hero__meter, .hero__status, #brushAuto, .tooth .face--sad { display: none !important; }
+    .chatbot, .theme-toggle, .tooth__brush, .hero__meter, .hero__status, #brushAuto, .cta__submit, .tooth .face--sad { display: none !important; }
     .tooth .face--happy { display: block; }
   </style></noscript>
 </head>
@@ -127,14 +127,14 @@
 
   <!-- ===== what the brushing did ===== -->
   <section class="brushing" aria-labelledby="brushingTitle">
-    <h2 class="brushing__title" id="brushingTitle">What your brushing did</h2>
+    <h2 class="brushing__title" id="brushingTitle">What brushing does</h2>
     <ol class="brushing__steps">
       <li>
-        <h3>It rubbed off soft film</h3>
+        <h3>It rubs off soft film</h3>
         <p id="brushSpots">The yellow film is what builds up between two brushings. This page cuts it into small spots and counts each one the brush touches.</p>
       </li>
       <li>
-        <h3>It took time</h3>
+        <h3>It takes time</h3>
         <p id="brushTime">Dentists advise two minutes, twice a day. Shared over 28 teeth, that is about 4 seconds for each tooth.</p>
       </li>
       <li>
@@ -291,11 +291,11 @@
       <article class="ba-card">
         <div class="ba-card__pair">
           <figure class="ba-card__pane ba-card__pane--before" role="img" aria-label="Before: a stained tooth">
-            <img class="ba-card__tooth ba-card__tooth--stained" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--stained" src="assets/images/tooth.svg" alt="" />
             <span class="ba-card__tag">Before</span>
           </figure>
           <figure class="ba-card__pane ba-card__pane--after" role="img" aria-label="After: a white tooth">
-            <img class="ba-card__tooth ba-card__tooth--stained" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--stained" src="assets/images/tooth.svg" alt="" />
             <span class="ba-card__tag ba-card__tag--after">After</span>
           </figure>
         </div>
@@ -309,15 +309,15 @@
       <article class="ba-card">
         <div class="ba-card__pair">
           <figure class="ba-card__pane ba-card__pane--before" role="img" aria-label="Before: three crooked teeth">
-            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
-            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
-            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" />
             <span class="ba-card__tag">Before</span>
           </figure>
           <figure class="ba-card__pane ba-card__pane--after" role="img" aria-label="After: three straight teeth">
-            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
-            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
-            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" />
             <span class="ba-card__tag ba-card__tag--after">After</span>
           </figure>
         </div>
@@ -331,11 +331,11 @@
       <article class="ba-card">
         <div class="ba-card__pair">
           <figure class="ba-card__pane ba-card__pane--before" role="img" aria-label="Before: a chipped tooth">
-            <img class="ba-card__tooth ba-card__tooth--chipped" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--chipped" src="assets/images/tooth.svg" alt="" />
             <span class="ba-card__tag">Before</span>
           </figure>
           <figure class="ba-card__pane ba-card__pane--after" role="img" aria-label="After: a whole tooth">
-            <img class="ba-card__tooth ba-card__tooth--chipped" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--chipped" src="assets/images/tooth.svg" alt="" />
             <span class="ba-card__tag ba-card__tag--after">After</span>
           </figure>
         </div>
@@ -493,7 +493,7 @@
                 <path d="M5 12l4 4 10-10" stroke="#10131a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            Monday to Friday 8 to 6, Saturday 9 to 2
+            Monday to Friday 8 to 6, Saturday 9 to 2, Pune time
           </li>
           <li class="cta__perk">
             <span class="cta__perk-icon" aria-hidden="true">
@@ -557,6 +557,7 @@
           <p class="cta__error" id="cta-date-error"></p>
         </div>
 
+        <noscript><p class="cta__note">The form needs JavaScript to check your request.</p></noscript>
         <button class="cta__submit" type="submit">
           Check my request
         </button>

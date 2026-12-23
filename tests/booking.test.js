@@ -2,10 +2,10 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const { DENTISTS, checkBooking, explainBooking, isPhone } = require("../js/components/booking.js");
+const { DENTISTS, checkBooking, clinicNow, explainBooking, isPhone } = require("../js/components/booking.js");
 
 const good = { name: "Riya", phone: "98765 43210", service: "Dentures", date: "2026-12-28" };
-const errors = (change) => checkBooking({ ...good, ...change }, "2026-12-24");
+const errors = (change) => checkBooking({ ...good, ...change }, { today: "2026-12-24", hour: 10 });
 
 test("a complete request has no errors", () => assert.deepStrictEqual(errors({}), {}));
 
@@ -14,6 +14,22 @@ test("each field is checked", () => {
   assert.match(errors({ date: "2026-12-27" }).date, /Sundays/);
   assert.match(errors({ date: "2026-12-23" }).date, /passed/);
   assert.deepStrictEqual(errors({ date: "2026-12-24" }), {});
+});
+
+test("closing time, the year end and 29 February", () => {
+  const date = (day, today, hour) => checkBooking({ ...good, date: day }, { today, hour }).date;
+  assert.equal(date("2026-12-24", "2026-12-24", 17), undefined);
+  assert.match(date("2026-12-24", "2026-12-24", 18), /closed for today/);
+  assert.equal(date("2026-12-26", "2026-12-26", 13), undefined);
+  assert.match(date("2026-12-26", "2026-12-26", 14), /closed for today/);
+  assert.equal(date("2027-01-01", "2026-12-31", 23), undefined);
+  assert.equal(date("2028-02-29", "2028-02-28", 9), undefined);
+  assert.match(date("2206-12-24", "2026-12-24", 9), /within the next year/);
+});
+
+test("the day is counted in Pune, not where the visitor is", () => {
+  assert.deepStrictEqual(clinicNow(new Date("2026-12-31T18:29:59Z")), { today: "2026-12-31", hour: 23 });
+  assert.deepStrictEqual(clinicNow(new Date("2026-12-31T18:30:00Z")), { today: "2027-01-01", hour: 0 });
 });
 
 test("phone numbers", () => {

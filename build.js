@@ -15,9 +15,18 @@ function buildPage(page) {
     });
 }
 
+// The first version loaded this file. A browser that still holds an old page asks for it here and is sent to the new page, once.
+const oldPage = `if (!sessionStorage.smilelab_updated) {
+  sessionStorage.smilelab_updated = "yes";
+  location.reload();
+}
+`;
+
 if (require.main === module) {
   fs.mkdirSync(path.join(root, "dist"), { recursive: true });
   for (const page of ["index.html", "about.html", "services.html"]) fs.writeFileSync(path.join(root, "dist", page), buildPage(page));
+  fs.mkdirSync(path.join(root, "dist/js/core"), { recursive: true });
+  fs.writeFileSync(path.join(root, "dist/js/core/theme.js"), oldPage);
   fs.cpSync(path.join(root, "assets"), path.join(root, "dist", "assets"), { recursive: true });
 }
 

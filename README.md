@@ -15,7 +15,7 @@ People put off the dentist. The tooth shows in ten seconds what brushing can do 
 ## What it does
 
 - A tooth you clean with a mouse, a finger, the arrow keys or one button. Below it, the page says what your brushing did and how it was counted
-- A booking form that checks the phone number, the treatment and the day (no Sundays, no past dates), then shows who would treat you and when the clinic is open that day
+- A booking form that checks the phone number, the treatment and the day (no Sundays, no past dates, no visits today after closing time in Pune), then shows who would treat you and when the clinic is open that day
 - Twelve treatments, three dentists, before and after drawings, common questions
 - A small chat helper with scripted replies
 - Light and dark themes. Works on phones and with reduced motion, and the pages can be read without JavaScript
