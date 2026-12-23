@@ -1,91 +1,56 @@
-<div align="center">
+# SmileLab
 
-# 🦷 SmileLab — Modern Dental Care
+A website for a made-up dental clinic, built with plain HTML, CSS and JavaScript.
 
-A responsive marketing website for a modern dental clinic — built from scratch with
-plain **HTML, CSS, and vanilla JavaScript**. No frameworks, no build step.
+**Try it: https://sps-exe.github.io/SmileLab/**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-smilelab--eight.vercel.app-000?style=for-the-badge&logo=vercel)](https://smilelab-eight.vercel.app)
+![SmileLab home page: the heading "Restore Your True Smile" beside a large white tooth on a blue panel](docs/home.webp)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000?style=flat&logo=vercel)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+*SmileLab is not a real clinic. Its dentists, reviews, results, numbers and contact details are invented, and the site says so at the top of every page.*
 
-**[🌐 View it live →](https://smilelab-eight.vercel.app)**
+## Why
 
-</div>
+A clinic website has to explain treatments, answer common questions and make booking easy. This is a front-end demo of one, with no framework and no build step.
 
----
+## What it does
 
-## ✨ Features
+- Three pages: home, about and services
+- Light and dark themes, with your choice remembered in the browser
+- A booking form that checks its fields, then tells you nothing was sent
+- A small chat helper that answers from a list of scripted replies
+- Works on phones, by keyboard and with reduced motion. The pages can still be read without JavaScript
 
-- **🌗 Light & dark mode** — toggle in the navbar, defaults to light, remembers your choice via `localStorage`
-- **📱 Fully responsive** — adapts cleanly from widescreen down to mobile
-- **🎬 Motion** — smooth scrolling and scroll-reveal animations
-- **💬 Chatbot widget** — a scripted assistant with quick-reply actions
-- **🧩 Component-driven** — every UI block has its own standalone demo page
-- **⚡ Zero dependencies** — opens straight in a browser; nothing to install
+## How it works
 
-## 📄 Pages
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `about.html`, `services.html` | The pages |
+| `css/base/` | Shared colours, layout and dark theme |
+| `css/sections/`, `css/layout/`, `css/components/` | One stylesheet per part of the page |
+| `js/components/replies.js` | The chat replies. The first rule that matches a message wins |
+| `js/components/chatbot.js`, `booking.js` | The chat window and the booking form |
+| `js/core/theme.js`, `js/utils/reveal.js` | Theme button and the fade-in on scroll |
+| `tests/` | Tests for the chat replies, and a check that every local link and file exists |
 
-| Page | File | Description |
-|------|------|-------------|
-| Home | `index.html` | Hero, about, services, process, gallery, reviews, FAQ, booking CTA |
-| About | `about.html` | Clinic story, team, and credentials |
-| Services | `services.html` | Treatment catalogue and pricing |
+## Run it locally
 
-## 🗂️ Project structure
-
-```
-SmileLab/
-├── index.html / about.html / services.html   # the actual pages
-├── *.html                                     # standalone component demos
-├── css/
-│   ├── base/        # reset, base styles, theme (dark mode)
-│   ├── layout/      # page shell, footer
-│   ├── sections/    # hero, about, services, gallery, reviews, faq, cta, process
-│   ├── components/  # chatbot, stat card, avatar stack, …
-│   └── utilities/   # animations
-├── js/
-│   ├── core/        # smooth scroll, theme toggle
-│   ├── utils/       # scroll reveal
-│   └── components/  # chatbot
-└── assets/images/   # svg art
-```
-
-## 🚀 Running locally
-
-It's a static site — open `index.html` directly, or serve the folder:
+Needs [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
-# clone
 git clone https://github.com/sps-exe/SmileLab.git
 cd SmileLab
-
-# serve (any static server works)
-python3 -m http.server 8888
-# → http://localhost:8888
+npx serve
 ```
 
-## 🎨 Theming
+You can also open `index.html` directly. Run the tests with `node --test`. They also run before every deploy.
 
-Colors are driven by CSS custom properties (`--blue`, `--surface`, `--text`, `--lime`, …).
-Dark mode is a set of overrides under `:root[data-theme="dark"]` in `css/base/theme.css`;
-the navbar toggle flips that attribute on `<html>` and persists the choice. The page
-defaults to light on first load.
+## Limits
 
-## 📦 Deployment
+- The booking form is a demo. It has no server, so nothing is sent or saved.
+- The chat matches keywords. It does not understand full questions.
+- The before and after pictures are drawings, not patient photos.
+- The Inter font loads from Google Fonts. If it is blocked, the system font is used.
 
-Continuously deployed to **[Vercel](https://vercel.com)** — pushes to `main` ship automatically.
+## License
 
-## 📜 License
-
-Released under the [MIT License](LICENSE).
-
----
-
-<div align="center">
-Built with care by <a href="https://github.com/sps-exe">@sps-exe</a>
-</div>
+[MIT](LICENSE)

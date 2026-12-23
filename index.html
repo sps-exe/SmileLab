@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmileLab — Modern Dental Care</title>
+  <meta name="description" content="Demo website for SmileLab, a fictional dental clinic: services, sample results, FAQ and a booking form." />
+  <link rel="icon" href="assets/images/tooth.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -31,14 +33,15 @@
       } catch (e) {}
     })();
   </script>
-  <style>
-    body { display: flex; flex-direction: column; gap: 24px; padding: 32px; }
-    .chatbot { gap: 0; }
-  </style>
+  <noscript><style>.chatbot, .theme-toggle { display: none; }</style></noscript>
 </head>
 <body>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <aside class="demo-note" aria-label="Demo notice">Demo website. SmileLab is not a real clinic: the dentists, reviews, results and numbers are made up.</aside>
+
   <!-- ===== hero ===== -->
-  <main class="hero">
+  <main>
+  <div class="hero">
     <!-- Navbar -->
     <header class="navbar">
       <a href="#" class="brand">
@@ -59,7 +62,7 @@
         <a href="#faq" class="nav__link">FAQ</a>
       </nav>
 
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <button class="theme-toggle" type="button" aria-label="Dark mode" title="Dark mode">
         <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor" />
         </svg>
@@ -74,22 +77,22 @@
       <a href="#book" class="contacts-btn">
         <span>Contacts</span>
         <svg class="contacts-btn__arrow" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 12L12 4M12 4H5M12 4V11" stroke="#3B6FB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </a>
     </header>
 
     <!-- Hero body -->
-    <div class="hero__grid">
+    <div class="hero__grid" id="content" tabindex="-1">
       <!-- Left column -->
       <section class="hero__left">
         <h1 class="heading-block__title">
           Restore<br />
           Your True<br />
           Smile
-          <span class="avatar-stack" aria-label="Joined by more than 2000 patients">
-            <img class="avatar-stack__img" src="https://i.pravatar.cc/96?img=5" alt="" />
-            <img class="avatar-stack__img" src="https://i.pravatar.cc/96?img=49" alt="" />
+          <span class="avatar-stack" aria-hidden="true">
+            <span class="avatar-stack__img">OB</span>
+            <span class="avatar-stack__img">ML</span>
             <span class="avatar-stack__count">+2k</span>
           </span>
         </h1>
@@ -108,7 +111,7 @@
       <!-- Right column -->
       <section class="hero__right">
         <figure class="hero-image">
-          <img class="hero-image__img" src="assets/images/tooth.svg" alt="Stylized giant tooth" />
+          <img class="hero-image__img" src="assets/images/tooth.svg" alt="" />
         </figure>
 
         <a href="#book" class="badge" aria-label="Book your consultation">
@@ -130,7 +133,7 @@
         </a>
       </section>
     </div>
-  </main>
+  </div>
 
   <!-- ===== about ===== -->
   <section class="about" id="about">
@@ -194,7 +197,7 @@
   </section>
 
   <!-- ===== services ===== -->
-  <section class="services" id="results">
+  <section class="services" id="services">
     <div class="services__head">
       <span class="services__eyebrow">Our Services</span>
       <h2 class="services__title">Comprehensive dental care</h2>
@@ -208,48 +211,48 @@
       <article class="service-card">
         <span class="service-card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 3C9.5 3 9 4 7 4 5 4 3.6 5.4 3.6 7.6c0 1.9.6 3.2 1.2 5 .4 1.5.6 3 .9 4.5.3 1.4.6 2.4 1.5 2.4 1 0 1.2-1.4 1.5-2.9.2-1.5.5-2.7 1.3-2.7s1.1 1.2 1.3 2.7c.3 1.5.5 2.9 1.5 2.9.9 0 1.2-1 1.5-2.4.3-1.5.5-3 .9-4.5.6-1.8 1.2-3.1 1.2-5C20.4 5.4 19 4 17 4c-2 0-2.5-1-5-1Z" stroke="#3b6fb8" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 3C9.5 3 9 4 7 4 5 4 3.6 5.4 3.6 7.6c0 1.9.6 3.2 1.2 5 .4 1.5.6 3 .9 4.5.3 1.4.6 2.4 1.5 2.4 1 0 1.2-1.4 1.5-2.9.2-1.5.5-2.7 1.3-2.7s1.1 1.2 1.3 2.7c.3 1.5.5 2.9 1.5 2.9.9 0 1.2-1 1.5-2.4.3-1.5.5-3 .9-4.5.6-1.8 1.2-3.1 1.2-5C20.4 5.4 19 4 17 4c-2 0-2.5-1-5-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
         </span>
         <h3 class="service-card__title">Teeth Whitening</h3>
         <p class="service-card__text">Brighten your smile by several shades with safe, professional-grade whitening.</p>
-        <a href="#" class="service-card__link">Learn more →</a>
+        <a href="services.html#whitening" class="service-card__link" aria-label="Learn more about teeth whitening">Learn more →</a>
       </article>
 
       <!-- Card 2 -->
       <article class="service-card">
         <span class="service-card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2v20M5 7c0-2 2-3 4-3M19 7c0-2-2-3-4-3M6 12h12" stroke="#3b6fb8" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M12 2v20M5 7c0-2 2-3 4-3M19 7c0-2-2-3-4-3M6 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
         <h3 class="service-card__title">Dental Implants</h3>
         <p class="service-card__text">Permanent, natural-looking replacements for missing teeth that last a lifetime.</p>
-        <a href="#" class="service-card__link">Learn more →</a>
+        <a href="services.html#implants" class="service-card__link" aria-label="Learn more about dental implants">Learn more →</a>
       </article>
 
       <!-- Card 3 -->
       <article class="service-card">
         <span class="service-card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 9h16M4 9l1 9a2 2 0 002 2h10a2 2 0 002-2l1-9M4 9l2-5h12l2 5" stroke="#3b6fb8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 9h16M4 9l1 9a2 2 0 002 2h10a2 2 0 002-2l1-9M4 9l2-5h12l2 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <h3 class="service-card__title">Orthodontics</h3>
         <p class="service-card__text">Straighten and align your teeth with modern braces and clear aligners.</p>
-        <a href="#" class="service-card__link">Learn more →</a>
+        <a href="services.html#orthodontics" class="service-card__link" aria-label="Learn more about orthodontics">Learn more →</a>
       </article>
 
       <!-- Card 4 -->
       <article class="service-card">
         <span class="service-card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10Z" stroke="#3b6fb8" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
           </svg>
         </span>
         <h3 class="service-card__title">Routine Checkups</h3>
         <p class="service-card__text">Preventive cleanings and exams to keep your teeth and gums healthy year-round.</p>
-        <a href="#" class="service-card__link">Learn more →</a>
+        <a href="services.html#checkups" class="service-card__link" aria-label="Learn more about routine checkups">Learn more →</a>
       </article>
 
     </div>
@@ -275,11 +278,11 @@
     <div class="process__grid">
       <!-- Step 1 -->
       <article class="process-step">
-        <span class="process-step__num">01</span>
+        <span class="process-step__num" aria-hidden="true">01</span>
         <span class="process-step__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="5" width="16" height="16" rx="3" stroke="#3b6fb8" stroke-width="1.6"/>
-            <path d="M4 9h16M8 3v4M16 3v4M9 14h6" stroke="#3b6fb8" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="4" y="5" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M4 9h16M8 3v4M16 3v4M9 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
         <h3 class="process-step__title">Book</h3>
@@ -288,11 +291,11 @@
 
       <!-- Step 2 -->
       <article class="process-step">
-        <span class="process-step__num">02</span>
+        <span class="process-step__num" aria-hidden="true">02</span>
         <span class="process-step__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M4 5h16v11H8l-4 4V5Z" stroke="#3b6fb8" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M8 9h8M8 12h5" stroke="#3b6fb8" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M4 5h16v11H8l-4 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
         <h3 class="process-step__title">Consult</h3>
@@ -301,11 +304,11 @@
 
       <!-- Step 3 -->
       <article class="process-step">
-        <span class="process-step__num">03</span>
+        <span class="process-step__num" aria-hidden="true">03</span>
         <span class="process-step__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 3l7 7-9 9-7 1 1-7 8-10Z" stroke="#3b6fb8" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M12 5l7 7" stroke="#3b6fb8" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M14 3l7 7-9 9-7 1 1-7 8-10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 5l7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
         <h3 class="process-step__title">Treat</h3>
@@ -314,11 +317,11 @@
 
       <!-- Step 4 -->
       <article class="process-step">
-        <span class="process-step__num">04</span>
+        <span class="process-step__num" aria-hidden="true">04</span>
         <span class="process-step__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="9" stroke="#3b6fb8" stroke-width="1.6"/>
-            <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" stroke="#3b6fb8" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
         <h3 class="process-step__title">Smile</h3>
@@ -331,9 +334,9 @@
   <section class="gallery" id="gallery">
     <div class="gallery__head">
       <span class="gallery__eyebrow">Before &amp; After</span>
-      <h2 class="gallery__title">Real smiles, real results</h2>
+      <h2 class="gallery__title">Small changes, big smiles</h2>
       <p class="gallery__subtitle">
-        See the transformations our patients walk out with — every smile tells a story.
+        Drawings of what each treatment does. They are illustrations, not patient results.
       </p>
     </div>
 
@@ -341,54 +344,58 @@
       <!-- Case 1 -->
       <article class="ba-card">
         <div class="ba-card__pair">
-          <figure class="ba-card__pane ba-card__pane--before">
-            <img class="ba-card__photo" src="https://i.pravatar.cc/600?img=32" alt="Before treatment" />
+          <figure class="ba-card__pane ba-card__pane--before" role="img" aria-label="Before: a stained tooth">
+            <img class="ba-card__tooth ba-card__tooth--stained" src="assets/images/tooth.svg" alt="" loading="lazy" />
             <span class="ba-card__tag">Before</span>
           </figure>
-          <figure class="ba-card__pane ba-card__pane--after">
-            <img class="ba-card__photo" src="https://i.pravatar.cc/600?img=32" alt="After treatment" />
+          <figure class="ba-card__pane ba-card__pane--after" role="img" aria-label="After: a white tooth">
+            <img class="ba-card__tooth ba-card__tooth--stained" src="assets/images/tooth.svg" alt="" loading="lazy" />
             <span class="ba-card__tag ba-card__tag--after">After</span>
           </figure>
         </div>
         <div class="ba-card__body">
           <h3 class="ba-card__title">Teeth Whitening</h3>
-          <p class="ba-card__text">8 shades brighter in a single visit.</p>
+          <p class="ba-card__text">Lifts surface stains in a single visit.</p>
         </div>
       </article>
 
       <!-- Case 2 -->
       <article class="ba-card">
         <div class="ba-card__pair">
-          <figure class="ba-card__pane ba-card__pane--before">
-            <img class="ba-card__photo" src="https://i.pravatar.cc/600?img=5" alt="Before treatment" />
+          <figure class="ba-card__pane ba-card__pane--before" role="img" aria-label="Before: three crooked teeth">
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
             <span class="ba-card__tag">Before</span>
           </figure>
-          <figure class="ba-card__pane ba-card__pane--after">
-            <img class="ba-card__photo" src="https://i.pravatar.cc/600?img=5" alt="After treatment" />
+          <figure class="ba-card__pane ba-card__pane--after" role="img" aria-label="After: three straight teeth">
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
+            <img class="ba-card__tooth ba-card__tooth--row" src="assets/images/tooth.svg" alt="" loading="lazy" />
             <span class="ba-card__tag ba-card__tag--after">After</span>
           </figure>
         </div>
         <div class="ba-card__body">
-          <h3 class="ba-card__title">Invisalign Alignment</h3>
-          <p class="ba-card__text">Crowded teeth straightened in 9 months.</p>
+          <h3 class="ba-card__title">Clear Aligners</h3>
+          <p class="ba-card__text">Straightens crowded teeth step by step.</p>
         </div>
       </article>
 
       <!-- Case 3 -->
       <article class="ba-card">
         <div class="ba-card__pair">
-          <figure class="ba-card__pane ba-card__pane--before">
-            <img class="ba-card__photo" src="https://i.pravatar.cc/600?img=12" alt="Before treatment" />
+          <figure class="ba-card__pane ba-card__pane--before" role="img" aria-label="Before: a chipped tooth">
+            <img class="ba-card__tooth ba-card__tooth--chipped" src="assets/images/tooth.svg" alt="" loading="lazy" />
             <span class="ba-card__tag">Before</span>
           </figure>
-          <figure class="ba-card__pane ba-card__pane--after">
-            <img class="ba-card__photo" src="https://i.pravatar.cc/600?img=12" alt="After treatment" />
+          <figure class="ba-card__pane ba-card__pane--after" role="img" aria-label="After: a whole tooth">
+            <img class="ba-card__tooth ba-card__tooth--chipped" src="assets/images/tooth.svg" alt="" loading="lazy" />
             <span class="ba-card__tag ba-card__tag--after">After</span>
           </figure>
         </div>
         <div class="ba-card__body">
           <h3 class="ba-card__title">Porcelain Veneers</h3>
-          <p class="ba-card__text">A full smile makeover with custom veneers.</p>
+          <p class="ba-card__text">Covers chips with a custom-made shell.</p>
         </div>
       </article>
     </div>
@@ -399,18 +406,17 @@
     <div class="reviews__head">
       <span class="reviews__eyebrow">Reviews</span>
       <h2 class="reviews__title">Loved by 2,000+ patients</h2>
-      <p class="reviews__subtitle">Real stories from real smiles we've helped restore.</p>
+      <p class="reviews__subtitle">Sample reviews written for this demo, not real patients.</p>
     </div>
 
-    <!-- Marquee row 1 -->
-    <div class="marquee">
+    <div class="marquee" tabindex="0" role="region" aria-label="Sample reviews">
       <div class="marquee__track">
         <!-- set A -->
         <article class="review-card">
-          <div class="review-card__stars" aria-label="5 out of 5">★★★★★</div>
+          <div class="review-card__stars" role="img" aria-label="5 out of 5">★★★★★</div>
           <p class="review-card__text">Honestly the best dental experience I've had. Painless, fast, and my smile looks incredible.</p>
           <div class="review-card__person">
-            <img src="https://i.pravatar.cc/80?img=32" alt="" class="review-card__avatar" />
+            <span class="review-card__avatar" aria-hidden="true">OB</span>
             <div>
               <span class="review-card__name">Olivia Bennett</span>
               <span class="review-card__role">Whitening patient</span>
@@ -419,10 +425,10 @@
         </article>
 
         <article class="review-card">
-          <div class="review-card__stars" aria-label="5 out of 5">★★★★★</div>
+          <div class="review-card__stars" role="img" aria-label="5 out of 5">★★★★★</div>
           <p class="review-card__text">Got implants here after years of avoiding dentists. The team made me feel completely at ease.</p>
           <div class="review-card__person">
-            <img src="https://i.pravatar.cc/80?img=12" alt="" class="review-card__avatar" />
+            <span class="review-card__avatar" aria-hidden="true">ML</span>
             <div>
               <span class="review-card__name">Marcus Lee</span>
               <span class="review-card__role">Implant patient</span>
@@ -431,10 +437,10 @@
         </article>
 
         <article class="review-card">
-          <div class="review-card__stars" aria-label="5 out of 5">★★★★★</div>
+          <div class="review-card__stars" role="img" aria-label="5 out of 5">★★★★★</div>
           <p class="review-card__text">My kids actually look forward to checkups now. Friendly staff and a spotless clinic.</p>
           <div class="review-card__person">
-            <img src="https://i.pravatar.cc/80?img=45" alt="" class="review-card__avatar" />
+            <span class="review-card__avatar" aria-hidden="true">PS</span>
             <div>
               <span class="review-card__name">Priya Sharma</span>
               <span class="review-card__role">Family plan</span>
@@ -443,10 +449,10 @@
         </article>
 
         <article class="review-card">
-          <div class="review-card__stars" aria-label="5 out of 5">★★★★★</div>
+          <div class="review-card__stars" role="img" aria-label="5 out of 5">★★★★★</div>
           <p class="review-card__text">The aligners fixed my smile in months. Booking and follow-ups were effortless.</p>
           <div class="review-card__person">
-            <img src="https://i.pravatar.cc/80?img=5" alt="" class="review-card__avatar" />
+            <span class="review-card__avatar" aria-hidden="true">SR</span>
             <div>
               <span class="review-card__name">Sofia Rossi</span>
               <span class="review-card__role">Ortho patient</span>
@@ -459,7 +465,7 @@
           <div class="review-card__stars">★★★★★</div>
           <p class="review-card__text">Honestly the best dental experience I've had. Painless, fast, and my smile looks incredible.</p>
           <div class="review-card__person">
-            <img src="https://i.pravatar.cc/80?img=32" alt="" class="review-card__avatar" />
+            <span class="review-card__avatar" aria-hidden="true">OB</span>
             <div>
               <span class="review-card__name">Olivia Bennett</span>
               <span class="review-card__role">Whitening patient</span>
@@ -471,7 +477,7 @@
           <div class="review-card__stars">★★★★★</div>
           <p class="review-card__text">Got implants here after years of avoiding dentists. The team made me feel completely at ease.</p>
           <div class="review-card__person">
-            <img src="https://i.pravatar.cc/80?img=12" alt="" class="review-card__avatar" />
+            <span class="review-card__avatar" aria-hidden="true">ML</span>
             <div>
               <span class="review-card__name">Marcus Lee</span>
               <span class="review-card__role">Implant patient</span>
@@ -483,7 +489,7 @@
           <div class="review-card__stars">★★★★★</div>
           <p class="review-card__text">My kids actually look forward to checkups now. Friendly staff and a spotless clinic.</p>
           <div class="review-card__person">
-            <img src="https://i.pravatar.cc/80?img=45" alt="" class="review-card__avatar" />
+            <span class="review-card__avatar" aria-hidden="true">PS</span>
             <div>
               <span class="review-card__name">Priya Sharma</span>
               <span class="review-card__role">Family plan</span>
@@ -495,7 +501,7 @@
           <div class="review-card__stars">★★★★★</div>
           <p class="review-card__text">The aligners fixed my smile in months. Booking and follow-ups were effortless.</p>
           <div class="review-card__person">
-            <img src="https://i.pravatar.cc/80?img=5" alt="" class="review-card__avatar" />
+            <span class="review-card__avatar" aria-hidden="true">SR</span>
             <div>
               <span class="review-card__name">Sofia Rossi</span>
               <span class="review-card__role">Ortho patient</span>
@@ -587,7 +593,7 @@
         <span class="cta__eyebrow">Book Your Visit</span>
         <h2 class="cta__title">Ready for your best smile yet?</h2>
         <p class="cta__text">
-          Schedule a consultation in under a minute. Our team will confirm your slot and answer any questions before you arrive.
+          Schedule a consultation in under a minute. Tell us what you need and which day suits you.
         </p>
         <ul class="cta__perks">
           <li class="cta__perk">
@@ -618,17 +624,18 @@
       </div>
 
       <!-- Right: form -->
-      <form class="cta__form" novalidate>
+      <!-- method="dialog" keeps the browser from sending the form if booking.js never loads -->
+      <form class="cta__form" id="bookingForm" method="dialog">
         <h3 class="cta__form-title">Request an appointment</h3>
 
         <div class="cta__field">
           <label class="cta__label" for="cta-name">Full name</label>
-          <input class="cta__input" id="cta-name" name="name" type="text" placeholder="Jane Doe" required />
+          <input class="cta__input" id="cta-name" name="name" type="text" placeholder="Jane Doe" pattern=".*\S.*" title="Enter your name" maxlength="80" autocomplete="name" required />
         </div>
 
         <div class="cta__field">
           <label class="cta__label" for="cta-phone">Phone number</label>
-          <input class="cta__input" id="cta-phone" name="phone" type="tel" placeholder="(555) 123-4567" required />
+          <input class="cta__input" id="cta-phone" name="phone" type="tel" placeholder="(555) 123-4567" pattern="[0-9+\(\)\-\s.]{7,20}" title="Enter 7 to 20 digits. Spaces, dots, brackets, + and - are fine" autocomplete="tel" required />
         </div>
 
         <div class="cta__field">
@@ -638,7 +645,7 @@
             <option>Routine Checkup</option>
             <option>Teeth Whitening</option>
             <option>Dental Implants</option>
-            <option>Orthodontics / Invisalign</option>
+            <option>Orthodontics / Aligners</option>
             <option>Emergency Care</option>
             <option>Other</option>
           </select>
@@ -654,10 +661,13 @@
           <span class="cta__submit-arrow" aria-hidden="true">→</span>
         </button>
 
-        <p class="cta__note">We'll confirm within a few hours. No spam, ever.</p>
+        <p class="cta__result" id="bookingResult" role="status"></p>
+        <p class="cta__note">This is a demo form. Nothing you type is sent or saved.</p>
       </form>
     </div>
   </section>
+
+  </main>
 
   <!-- ===== footer ===== -->
   <footer class="footer">
@@ -675,68 +685,45 @@
         <p class="footer__tagline">
           Modern, gentle dental care — helping your whole family smile with confidence.
         </p>
-        <div class="footer__social">
-          <a class="footer__social-link" href="#" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.6"/>
-              <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/>
-              <circle cx="17" cy="7" r="1" fill="currentColor"/>
-            </svg>
-          </a>
-          <a class="footer__social-link" href="#" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M14 8h2V5h-2c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8.5c0-.3.2-.5.5-.5H14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <a class="footer__social-link" href="#" aria-label="Twitter">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 6.5c-.6.3-1.3.5-2 .6.7-.4 1.3-1.1 1.5-2-.7.4-1.5.7-2.3.9A3.3 3.3 0 0012 8.8c0 .3 0 .5.1.8-2.7-.1-5.1-1.4-6.7-3.4-.3.5-.4 1-.4 1.6 0 1.1.6 2.1 1.5 2.7-.5 0-1-.2-1.5-.4 0 1.6 1.1 2.9 2.6 3.2-.5.1-1 .2-1.5.1.4 1.3 1.6 2.3 3.1 2.3A6.7 6.7 0 014 17.6 9.3 9.3 0 009 19c6 0 9.3-5 9.3-9.3v-.4c.6-.5 1.2-1.1 1.7-1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
       </div>
 
       <!-- Link columns -->
-      <nav class="footer__col">
-        <h4 class="footer__heading">Services</h4>
-        <a class="footer__link" href="#">Teeth Whitening</a>
-        <a class="footer__link" href="#">Dental Implants</a>
-        <a class="footer__link" href="#">Orthodontics</a>
-        <a class="footer__link" href="#">Emergency Care</a>
+      <nav class="footer__col" aria-label="Services">
+        <h2 class="footer__heading">Services</h2>
+        <a class="footer__link" href="services.html#whitening">Teeth Whitening</a>
+        <a class="footer__link" href="services.html#implants">Dental Implants</a>
+        <a class="footer__link" href="services.html#orthodontics">Orthodontics</a>
+        <a class="footer__link" href="services.html#emergency">Emergency Care</a>
       </nav>
 
-      <nav class="footer__col">
-        <h4 class="footer__heading">Clinic</h4>
-        <a class="footer__link" href="#">About Us</a>
-        <a class="footer__link" href="#">Our Dentists</a>
-        <a class="footer__link" href="#">Reviews</a>
-        <a class="footer__link" href="#">Book a Visit</a>
+      <nav class="footer__col" aria-label="Clinic">
+        <h2 class="footer__heading">Clinic</h2>
+        <a class="footer__link" href="about.html">About Us</a>
+        <a class="footer__link" href="about.html#team">Our Dentists</a>
+        <a class="footer__link" href="#reviews">Reviews</a>
+        <a class="footer__link" href="#book">Book a Visit</a>
       </nav>
 
       <!-- Contact -->
       <div class="footer__col">
-        <h4 class="footer__heading">Get in touch</h4>
-        <p class="footer__contact">123 Bright Avenue, Suite 200<br />Springfield, CA 90210</p>
-        <a class="footer__link" href="tel:+15551234567">(555) 123-4567</a>
-        <a class="footer__link" href="mailto:hello@smilelab.com">hello@smilelab.com</a>
+        <h2 class="footer__heading">Get in touch</h2>
+        <p class="footer__contact">123 Bright Avenue, Suite 200<br />Springfield</p>
+        <p class="footer__contact">(555) 123-4567</p>
+        <p class="footer__contact">hello@smilelab.example</p>
         <p class="footer__hours">Mon–Fri 8am–6pm · Sat 9am–2pm</p>
       </div>
     </div>
 
     <div class="footer__bar">
-      <p class="footer__copy">© 2026 SmileLab Dental. All rights reserved.</p>
-      <div class="footer__legal">
-        <a class="footer__link footer__link--small" href="#">Privacy Policy</a>
-        <a class="footer__link footer__link--small" href="#">Terms of Service</a>
-      </div>
+      <p class="footer__copy">Demo website by Shaurya Pratap Singh. SmileLab is a fictional clinic.</p>
+      <a class="footer__link footer__link--small" href="https://github.com/sps-exe/SmileLab">Source code on GitHub</a>
     </div>
   </footer>
 
   <!-- ===== chatbot ===== -->
-  <!-- Lead-capture chatbot widget -->
   <div class="chatbot" id="chatbot">
     <!-- Chat panel -->
-    <div class="chatbot__panel" id="chatbotPanel" role="dialog" aria-label="SmileLab chat assistant" aria-hidden="true">
+    <div class="chatbot__panel" id="chatbotPanel" role="dialog" aria-label="SmileLab chat assistant">
       <!-- Header -->
       <header class="chatbot__header">
         <span class="chatbot__avatar" aria-hidden="true">
@@ -746,7 +733,7 @@
         </span>
         <div class="chatbot__id">
           <p class="chatbot__name">SmileLab Assistant</p>
-          <p class="chatbot__status"><span class="chatbot__dot"></span> Online now</p>
+          <p class="chatbot__status">Demo with scripted replies</p>
         </div>
         <button class="chatbot__close" id="chatbotClose" aria-label="Close chat" type="button">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -756,9 +743,9 @@
       </header>
 
       <!-- Messages -->
-      <div class="chatbot__messages" id="chatbotMessages">
+      <div class="chatbot__messages" id="chatbotMessages" role="log" tabindex="0" aria-label="Chat messages">
         <div class="chatbot__msg chatbot__msg--bot">
-          Hi there! 👋 I'm the SmileLab assistant. Want to book a visit or ask a quick question?
+          Hi there! I'm the SmileLab assistant. Want to book a visit or ask a quick question?
         </div>
       </div>
 
@@ -771,7 +758,7 @@
 
       <!-- Input -->
       <form class="chatbot__form" id="chatbotForm">
-        <input class="chatbot__input" id="chatbotInput" type="text" placeholder="Type your message…" autocomplete="off" />
+        <input class="chatbot__input" id="chatbotInput" type="text" placeholder="Type your message…" aria-label="Your message" maxlength="300" autocomplete="off" />
         <button class="chatbot__send" type="submit" aria-label="Send message">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 12l16-8-6 16-3-6-7-2Z" stroke="#10131a" stroke-width="1.7" stroke-linejoin="round"/>
@@ -781,7 +768,7 @@
     </div>
 
     <!-- Floating launcher bubble -->
-    <button class="chatbot__launcher" id="chatbotLauncher" aria-label="Open chat" type="button">
+    <button class="chatbot__launcher" id="chatbotLauncher" aria-label="Open chat" aria-expanded="false" aria-controls="chatbotPanel" type="button">
       <span class="chatbot__launcher-icon chatbot__launcher-icon--chat" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M4 5h16v11H8l-4 4V5Z" stroke="#10131a" stroke-width="1.7" stroke-linejoin="round"/>
@@ -793,14 +780,14 @@
           <path d="M6 6l12 12M18 6L6 18" stroke="#10131a" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </span>
-      <span class="chatbot__badge" id="chatbotBadge">1</span>
+      <span class="chatbot__badge" id="chatbotBadge" aria-hidden="true">1</span>
     </button>
   </div>
 
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/core/smooth.js" defer></script>
   <script src="js/utils/reveal.js" defer></script>
+  <script src="js/components/replies.js" defer></script>
   <script src="js/components/chatbot.js" defer></script>
+  <script src="js/components/booking.js" defer></script>
   <script src="js/core/theme.js" defer></script>
 </body>
 </html>

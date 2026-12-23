@@ -1,38 +1,27 @@
-/* ============================================================
-   Theme system — semantic surfaces + dark mode
-   Loaded LAST so its overrides win the cascade.
-
-   Light mode keeps the original bright look (blue page, white
-   cards, deep-blue text). Dark mode remaps the page, card
-   surfaces, secondary panels and muted text to a navy palette.
-   The lime accent (--lime) and text-on-accent (--ink) are the
-   same in both modes; white text on dark/blue panels stays white.
-
-   Default on first load is LIGHT — see the inline <head> script
-   on each page. Dark is opt-in via the navbar toggle and is then
-   remembered in localStorage.
-   ============================================================ */
+/* Loaded last so the dark values win. Light is the default; the inline
+   script in each page's <head> applies a saved dark choice before paint. */
 
 :root {
   --surface: var(--white);   /* card / elevated background        */
   --panel: #eef3fb;          /* secondary panel (faq item, cert…) */
   --text: var(--blue-deep);  /* primary text on cards             */
   --text-muted: #5f6b7d;     /* secondary text on cards           */
+  --text-body: var(--ink);   /* form fields, chat and review text  */
+  --icon: var(--blue-deep);  /* line icons on cards                */
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --blue: #0e1726;        /* page + hero + blue panels */
   --blue-deep: #2f5390;   /* accent panels (pricing/faq icon) — lighter than page */
   --surface: #17233c;     /* cards */
   --panel: #1e2c46;       /* secondary panels, a touch lighter than cards */
   --text: #eaf1fd;        /* primary text on cards */
   --text-muted: #9fb1cc;  /* secondary / muted text */
-  /* --white, --lime, --ink intentionally unchanged */
+  --text-body: #eaf1fd;
+  --icon: #8db4ea;
 }
 
-/* Light mode keeps the original green page gradient (defined as the
-   body rule in the section files) with the blue rounded hero card on
-   top. In dark mode, override that page background to deep navy. */
 :root[data-theme="dark"] body {
   background: #0a111d;
 }
@@ -41,11 +30,6 @@
    give it a readable hover color instead. */
 :root[data-theme="dark"] .faq-item__q:hover {
   color: var(--lime);
-}
-
-/* Review body text keeps its exact light value (#2b3b52); lift it in dark. */
-:root[data-theme="dark"] .review-card__text {
-  color: var(--text);
 }
 
 /* The two bright-blue accent gradients (CTA intro panel, chatbot header)
@@ -76,15 +60,9 @@
   transform: translateY(-1px);
 }
 
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 2px;
-}
-
 .theme-toggle svg {
   width: 20px;
   height: 20px;
-  display: block;
 }
 
 /* Show moon in light mode, sun in dark mode */

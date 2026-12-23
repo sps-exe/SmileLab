@@ -4,9 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmileLab — About</title>
+  <meta name="description" content="About SmileLab, a fictional dental clinic used for a demo website." />
+  <link rel="icon" href="assets/images/tooth.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base/style.css" />
   <link rel="stylesheet" href="css/layout/page.css" />
   <link rel="stylesheet" href="css/sections/about.css" />
   <link rel="stylesheet" href="css/layout/footer.css" />
@@ -24,8 +27,12 @@
       } catch (e) {}
     })();
   </script>
+  <noscript><style>.chatbot, .theme-toggle { display: none; }</style></noscript>
 </head>
 <body>
+  <a href="#content" class="skip-link">Skip to content</a>
+  <aside class="demo-note" aria-label="Demo notice">Demo website. SmileLab is not a real clinic: the dentists, reviews, results and numbers are made up.</aside>
+
   <!-- ===== page header band ===== -->
   <header class="page-top">
     <nav class="page-top__nav" aria-label="Primary">
@@ -41,13 +48,13 @@
 
       <div class="nav">
         <a href="index.html" class="nav__link">Home</a>
-        <a href="about.html" class="nav__link nav__link--active">About</a>
+        <a href="about.html" class="nav__link nav__link--active" aria-current="page">About</a>
         <a href="services.html" class="nav__link">Services</a>
         <a href="index.html#gallery" class="nav__link">Results</a>
         <a href="index.html#reviews" class="nav__link">Reviews</a>
       </div>
 
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <button class="theme-toggle" type="button" aria-label="Dark mode" title="Dark mode">
         <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor" />
         </svg>
@@ -62,13 +69,14 @@
       <a href="index.html#book" class="contacts-btn">
         <span>Contacts</span>
         <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 12L12 4M12 4H5M12 4V11" stroke="#3B6FB8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </a>
     </nav>
 
   </header>
 
+  <main id="content" tabindex="-1">
   <section class="about" id="about">
     <!-- Intro row -->
     <div class="about__intro">
@@ -86,7 +94,7 @@
       <!-- Right: text -->
       <div class="about__content">
         <span class="about__eyebrow">About SmileLab</span>
-        <h2 class="about__title">Where modern dentistry meets genuine care</h2>
+        <h1 class="about__title">Where modern dentistry meets genuine care</h1>
         <p class="about__text">
           At SmileLab, we believe every patient deserves comfortable, affordable, and
           advanced dental care. Since 2013, we've helped thousands of patients achieve
@@ -152,19 +160,17 @@
     </div>
 
     <!-- Team -->
-    <div class="about__team">
+    <div class="about__team" id="team">
       <div class="about__team-head">
-        <span class="about__eyebrow">Meet the team</span>
-        <h3 class="about__team-title">Specialists you can trust</h3>
+        <span class="about__eyebrow">Meet the sample team</span>
+        <h2 class="about__team-title">Specialists you can trust</h2>
       </div>
 
       <div class="about__doctors">
         <!-- Doctor 1 -->
         <article class="doctor-card">
-          <div class="doctor-card__photo">
-            <img src="https://i.pravatar.cc/240?img=68" alt="Dr. Aarav Sharma" />
-          </div>
-          <h4 class="doctor-card__name">Dr. Aarav Sharma</h4>
+          <div class="doctor-card__photo" aria-hidden="true">AS</div>
+          <h3 class="doctor-card__name">Dr. Aarav Sharma</h3>
           <span class="doctor-card__qual">MDS, Prosthodontics</span>
           <span class="doctor-card__role">Cosmetic &amp; Implant Dentist · 12+ yrs</span>
           <p class="doctor-card__bio">
@@ -175,10 +181,8 @@
 
         <!-- Doctor 2 -->
         <article class="doctor-card">
-          <div class="doctor-card__photo">
-            <img src="https://i.pravatar.cc/240?img=45" alt="Dr. Priya Mehta" />
-          </div>
-          <h4 class="doctor-card__name">Dr. Priya Mehta</h4>
+          <div class="doctor-card__photo" aria-hidden="true">PM</div>
+          <h3 class="doctor-card__name">Dr. Priya Mehta</h3>
           <span class="doctor-card__qual">BDS</span>
           <span class="doctor-card__role">General &amp; Pediatric Dentist · 8+ yrs</span>
           <p class="doctor-card__bio">
@@ -189,10 +193,8 @@
 
         <!-- Doctor 3 -->
         <article class="doctor-card">
-          <div class="doctor-card__photo">
-            <img src="https://i.pravatar.cc/240?img=12" alt="Dr. Kabir Nair" />
-          </div>
-          <h4 class="doctor-card__name">Dr. Kabir Nair</h4>
+          <div class="doctor-card__photo" aria-hidden="true">KN</div>
+          <h3 class="doctor-card__name">Dr. Kabir Nair</h3>
           <span class="doctor-card__qual">MDS, Endodontics</span>
           <span class="doctor-card__role">Root Canal Specialist · 9+ yrs</span>
           <p class="doctor-card__bio">
@@ -205,15 +207,17 @@
 
     <!-- Certifications -->
     <div class="about__certs">
-      <span class="about__certs-label">Accredited &amp; certified</span>
+      <span class="about__certs-label">Sample credentials</span>
       <ul class="about__certs-list">
-        <li class="about__cert">Indian Dental Association Member</li>
-        <li class="about__cert">Certified Implantologist</li>
-        <li class="about__cert">Invisalign Certified Provider</li>
-        <li class="about__cert">NABH Guidelines Compliant</li>
+        <li class="about__cert">Dental association member</li>
+        <li class="about__cert">Certified implantologist</li>
+        <li class="about__cert">Clear aligner provider</li>
+        <li class="about__cert">Hygiene guidelines followed</li>
       </ul>
     </div>
   </section>
+
+  </main>
 
   <!-- ===== footer ===== -->
   <footer class="footer">
@@ -231,67 +235,45 @@
         <p class="footer__tagline">
           Modern, gentle dental care — helping your whole family smile with confidence.
         </p>
-        <div class="footer__social">
-          <a class="footer__social-link" href="#" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="4" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.6"/>
-              <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/>
-              <circle cx="17" cy="7" r="1" fill="currentColor"/>
-            </svg>
-          </a>
-          <a class="footer__social-link" href="#" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M14 8h2V5h-2c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8.5c0-.3.2-.5.5-.5H14Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <a class="footer__social-link" href="#" aria-label="Twitter">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 6.5c-.6.3-1.3.5-2 .6.7-.4 1.3-1.1 1.5-2-.7.4-1.5.7-2.3.9A3.3 3.3 0 0012 8.8c0 .3 0 .5.1.8-2.7-.1-5.1-1.4-6.7-3.4-.3.5-.4 1-.4 1.6 0 1.1.6 2.1 1.5 2.7-.5 0-1-.2-1.5-.4 0 1.6 1.1 2.9 2.6 3.2-.5.1-1 .2-1.5.1.4 1.3 1.6 2.3 3.1 2.3A6.7 6.7 0 014 17.6 9.3 9.3 0 009 19c6 0 9.3-5 9.3-9.3v-.4c.6-.5 1.2-1.1 1.7-1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </div>
       </div>
 
       <!-- Link columns -->
-      <nav class="footer__col">
-        <h4 class="footer__heading">Services</h4>
-        <a class="footer__link" href="services.html">Teeth Whitening</a>
-        <a class="footer__link" href="services.html">Dental Implants</a>
-        <a class="footer__link" href="services.html">Orthodontics</a>
-        <a class="footer__link" href="services.html">Emergency Care</a>
+      <nav class="footer__col" aria-label="Services">
+        <h2 class="footer__heading">Services</h2>
+        <a class="footer__link" href="services.html#whitening">Teeth Whitening</a>
+        <a class="footer__link" href="services.html#implants">Dental Implants</a>
+        <a class="footer__link" href="services.html#orthodontics">Orthodontics</a>
+        <a class="footer__link" href="services.html#emergency">Emergency Care</a>
       </nav>
 
-      <nav class="footer__col">
-        <h4 class="footer__heading">Clinic</h4>
+      <nav class="footer__col" aria-label="Clinic">
+        <h2 class="footer__heading">Clinic</h2>
         <a class="footer__link" href="about.html">About Us</a>
-        <a class="footer__link" href="about.html">Our Dentists</a>
+        <a class="footer__link" href="about.html#team">Our Dentists</a>
         <a class="footer__link" href="index.html#reviews">Reviews</a>
         <a class="footer__link" href="index.html#book">Book a Visit</a>
       </nav>
 
       <!-- Contact -->
       <div class="footer__col">
-        <h4 class="footer__heading">Get in touch</h4>
-        <p class="footer__contact">123 Bright Avenue, Suite 200<br />Springfield, CA 90210</p>
-        <a class="footer__link" href="tel:+15551234567">(555) 123-4567</a>
-        <a class="footer__link" href="mailto:hello@smilelab.com">hello@smilelab.com</a>
+        <h2 class="footer__heading">Get in touch</h2>
+        <p class="footer__contact">123 Bright Avenue, Suite 200<br />Springfield</p>
+        <p class="footer__contact">(555) 123-4567</p>
+        <p class="footer__contact">hello@smilelab.example</p>
         <p class="footer__hours">Mon–Fri 8am–6pm · Sat 9am–2pm</p>
       </div>
     </div>
 
     <div class="footer__bar">
-      <p class="footer__copy">© 2026 SmileLab Dental. All rights reserved.</p>
-      <div class="footer__legal">
-        <a class="footer__link footer__link--small" href="#">Privacy Policy</a>
-        <a class="footer__link footer__link--small" href="#">Terms of Service</a>
-      </div>
+      <p class="footer__copy">Demo website by Shaurya Pratap Singh. SmileLab is a fictional clinic.</p>
+      <a class="footer__link footer__link--small" href="https://github.com/sps-exe/SmileLab">Source code on GitHub</a>
     </div>
   </footer>
 
   <!-- ===== chatbot ===== -->
   <div class="chatbot" id="chatbot">
     <!-- Chat panel -->
-    <div class="chatbot__panel" id="chatbotPanel" role="dialog" aria-label="SmileLab chat assistant" aria-hidden="true">
+    <div class="chatbot__panel" id="chatbotPanel" role="dialog" aria-label="SmileLab chat assistant">
       <header class="chatbot__header">
         <span class="chatbot__avatar" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -300,7 +282,7 @@
         </span>
         <div class="chatbot__id">
           <p class="chatbot__name">SmileLab Assistant</p>
-          <p class="chatbot__status"><span class="chatbot__dot"></span> Online now</p>
+          <p class="chatbot__status">Demo with scripted replies</p>
         </div>
         <button class="chatbot__close" id="chatbotClose" aria-label="Close chat" type="button">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -309,9 +291,9 @@
         </button>
       </header>
 
-      <div class="chatbot__messages" id="chatbotMessages">
+      <div class="chatbot__messages" id="chatbotMessages" role="log" tabindex="0" aria-label="Chat messages">
         <div class="chatbot__msg chatbot__msg--bot">
-          Hi there! 👋 I'm the SmileLab assistant. Want to book a visit or ask a quick question?
+          Hi there! I'm the SmileLab assistant. Want to book a visit or ask a quick question?
         </div>
       </div>
 
@@ -322,7 +304,7 @@
       </div>
 
       <form class="chatbot__form" id="chatbotForm">
-        <input class="chatbot__input" id="chatbotInput" type="text" placeholder="Type your message…" autocomplete="off" />
+        <input class="chatbot__input" id="chatbotInput" type="text" placeholder="Type your message…" aria-label="Your message" maxlength="300" autocomplete="off" />
         <button class="chatbot__send" type="submit" aria-label="Send message">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4 12l16-8-6 16-3-6-7-2Z" stroke="#10131a" stroke-width="1.7" stroke-linejoin="round"/>
@@ -332,7 +314,7 @@
     </div>
 
     <!-- Floating launcher bubble -->
-    <button class="chatbot__launcher" id="chatbotLauncher" aria-label="Open chat" type="button">
+    <button class="chatbot__launcher" id="chatbotLauncher" aria-label="Open chat" aria-expanded="false" aria-controls="chatbotPanel" type="button">
       <span class="chatbot__launcher-icon chatbot__launcher-icon--chat" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M4 5h16v11H8l-4 4V5Z" stroke="#10131a" stroke-width="1.7" stroke-linejoin="round"/>
@@ -344,13 +326,12 @@
           <path d="M6 6l12 12M18 6L6 18" stroke="#10131a" stroke-width="2" stroke-linecap="round"/>
         </svg>
       </span>
-      <span class="chatbot__badge" id="chatbotBadge">1</span>
+      <span class="chatbot__badge" id="chatbotBadge" aria-hidden="true">1</span>
     </button>
   </div>
 
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/core/smooth.js" defer></script>
   <script src="js/utils/reveal.js" defer></script>
+  <script src="js/components/replies.js" defer></script>
   <script src="js/components/chatbot.js" defer></script>
   <script src="js/core/theme.js" defer></script>
 </body>

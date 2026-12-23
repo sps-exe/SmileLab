@@ -1,24 +1,3 @@
-:root {
-  --blue: #5d92d4;
-  --blue-deep: #3b6fb8;
-  --lime: #c9f24d;
-  --ink: #10131a;
-  --white: #ffffff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background: linear-gradient(120deg, #d8e6c8, #bcd9e0);
-  min-height: 100vh;
-  padding: 32px;
-}
-
 .reviews {
   max-width: none;
   margin: 0 auto;
@@ -67,7 +46,7 @@ body {
 
 .reviews__subtitle {
   margin-top: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--white);
   font-size: 18px;
 }
 
@@ -89,13 +68,15 @@ body {
   animation: scroll 36s linear infinite;
 }
 
-.marquee:hover .marquee__track {
+.marquee:hover .marquee__track,
+.marquee:focus-visible .marquee__track {
   animation-play-state: paused;
 }
 
 /* Review card */
 .review-card {
-  flex: 0 0 360px;
+  /* four cards must fill the widest screen or the loop shows a gap */
+  flex: 0 0 max(360px, 25vw);
   background: var(--surface);
   border-radius: 24px;
   padding: 28px 26px;
@@ -117,7 +98,7 @@ body {
 }
 
 .review-card__text {
-  color: #2b3b52;
+  color: var(--text-body);
   font-size: 16px;
   line-height: 1.55;
   flex: 1;
@@ -132,8 +113,14 @@ body {
 .review-card__avatar {
   width: 46px;
   height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--blue-deep);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 600;
   border-radius: 50%;
-  object-fit: cover;
 }
 
 .review-card__name {
@@ -160,10 +147,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
   .marquee__track { animation: none; }
-  .reviews__head { animation: none; opacity: 1; transform: none; }
+  .review-card[aria-hidden] { display: none; }
 }
 
 @media (max-width: 560px) {
-  .review-card { flex-basis: 300px; }
+  .review-card { flex-basis: 280px; }
 }

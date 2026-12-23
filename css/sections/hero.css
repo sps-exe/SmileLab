@@ -1,31 +1,7 @@
-:root {
-  --blue: #5d92d4;
-  --blue-deep: #3b6fb8;
-  --lime: #c9f24d;
-  --ink: #10131a;
-  --white: #ffffff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background: linear-gradient(120deg, #d8e6c8, #bcd9e0);
-  min-height: 100vh;
-  padding: 32px;
-  display: flex;
-}
-
 /* Rounded blue hero panel */
 .hero {
   position: relative;
-  flex: 0 0 auto;
-  height: calc(100vh - 64px);
-  min-height: 560px;
+  min-height: max(560px, calc(100vh - 64px));
   background: var(--blue);
   border-radius: 36px;
   padding: 36px 56px 56px;
@@ -83,16 +59,16 @@ body {
 }
 
 .nav__link {
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--white);
   text-decoration: none;
   font-size: 18px;
   font-weight: 500;
-  transition: color 0.2s ease;
 }
 
 .nav__link:hover,
 .nav__link--active {
-  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .contacts-btn {
@@ -148,7 +124,7 @@ body {
 .heading-block__subtitle {
   margin-top: 28px;
   max-width: 460px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--white);
   font-size: clamp(15px, 1.3vw, 19px);
   line-height: 1.5;
 }
@@ -172,7 +148,13 @@ body {
   height: 52px;
   border-radius: 50%;
   border: 3px solid var(--blue);
-  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .avatar-stack__img:not(:first-child),
@@ -180,13 +162,8 @@ body {
   margin-left: -16px;
 }
 
-.avatar-stack__count {
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
+.avatar-stack__img {
+  background: var(--panel);
 }
 
 /* ---------- Stat card ---------- */
@@ -300,12 +277,6 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .badge__text {
-    animation: none;
-  }
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 880px) {
   .hero {
@@ -334,5 +305,25 @@ body {
     display: flex;
     margin-left: 0;
     margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 22px 20px 32px;
+    border-radius: 26px;
+  }
+  .navbar {
+    gap: 14px 10px;
+  }
+  .brand__name {
+    font-size: 22px;
+  }
+  .contacts-btn {
+    font-size: 15px;
+    padding: 10px 14px;
+  }
+  .contacts-btn__arrow {
+    display: none;
   }
 }
