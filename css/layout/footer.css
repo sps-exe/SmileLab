@@ -125,11 +125,6 @@
   color: #788396;
 }
 
-.footer__legal {
-  display: flex;
-  gap: 22px;
-}
-
 .footer__link--small {
   font-size: 13.5px;
   padding: 0;
