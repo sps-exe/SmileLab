@@ -1,7 +1,8 @@
 :root {
-  --blue: #5d92d4;
-  --blue-deep: #3b6fb8;
+  --blue: #4377bc;
+  --blue-deep: #376ab2;
   --lime: #c9f24d;
+  --ink: #10131a;
   --white: #ffffff;
 }
 
@@ -11,104 +12,67 @@
   box-sizing: border-box;
 }
 
+body,
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-  background: var(--blue);
+  background: linear-gradient(120deg, #d8e6c8, #bcd9e0);
   min-height: 100vh;
-  padding: 28px;
+  padding: 32px;
 }
 
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  max-width: 1400px;
-  margin: 0 auto;
+[id] {
+  scroll-margin-top: 24px;
 }
 
-/* Brand */
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
+/* Two rings, so focus shows on both light and dark backgrounds */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--white);
 }
 
-.brand__icon {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
+[tabindex="-1"]:focus {
+  outline: none;
+  box-shadow: none;
 }
 
-.brand__icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-.brand__name {
-  color: var(--white);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-/* Nav links */
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-}
-
-.nav__link {
-  color: rgba(255, 255, 255, 0.62);
-  text-decoration: none;
-  font-size: 19px;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.nav__link:hover {
-  color: var(--white);
-}
-
-.nav__link--active {
-  color: var(--white);
-}
-
-/* Contacts button */
-.contacts-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: 600;
-  padding: 14px 24px;
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 10px 18px;
   border-radius: 999px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--ink);
+  color: var(--white);
 }
 
-.contacts-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
 }
 
-.contacts-btn__arrow {
-  width: 16px;
-  height: 16px;
+.demo-note {
+  padding: 10px 24px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
 }
 
-@media (max-width: 760px) {
-  .nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
+@media (max-width: 860px) {
+  body,
+  main {
+    gap: 16px;
+  }
+  body {
+    padding: 16px;
   }
 }
