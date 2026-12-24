@@ -1,19 +1,12 @@
 /* Rounded blue hero panel */
 .hero {
   position: relative;
-  min-height: max(560px, calc(100vh - 64px));
   background: var(--blue);
   border-radius: 36px;
-  padding: 36px 56px 56px;
+  padding: 28px 56px 40px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-/* Center hero content vertically in the now-taller panel */
-.hero__grid {
-  flex: 1;
-  align-content: center;
 }
 
 /* ---------- Navbar ---------- */
@@ -59,6 +52,9 @@
 }
 
 .nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--white);
   text-decoration: none;
   font-size: 18px;
@@ -82,209 +78,164 @@
   font-weight: 600;
   padding: 13px 22px;
   border-radius: 999px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .contacts-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
 }
 
-.contacts-btn__arrow {
-  width: 16px;
-  height: 16px;
-}
-
-/* ---------- Hero grid ---------- */
+/* ---------- Hero: words, the tooth to brush, controls ---------- */
 .hero__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: start;
-  margin-top: 24px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "words play"
+    "controls play";
+  gap: 28px 48px;
+  margin-top: 20px;
 }
 
-.hero__left {
-  padding-top: 24px;
+.hero__words {
+  grid-area: words;
+  align-self: end;
 }
 
-.hero__right {
-  position: relative;
+.hero__play {
+  grid-area: play;
 }
 
-/* ---------- Heading ---------- */
-.heading-block__title {
+.hero__controls {
+  grid-area: controls;
+  max-width: 480px;
+}
+
+.hero__title {
   color: var(--white);
-  font-size: clamp(48px, 6vw, 104px);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  font-size: clamp(36px, 6vw, 88px);
+  font-weight: 600;
+  line-height: 1;
+  text-wrap: balance;
 }
 
-.heading-block__subtitle {
-  margin-top: 28px;
-  max-width: 460px;
+.hero__text {
+  margin-top: 20px;
+  max-width: 480px;
   color: var(--white);
-  font-size: clamp(15px, 1.3vw, 19px);
+  font-size: 18px;
   line-height: 1.5;
 }
 
-.heading-block__subtitle strong {
-  color: var(--white);
-  font-weight: 600;
-}
-
-/* ---------- Avatar stack (inline beside "Smile") ---------- */
-.avatar-stack {
-  display: inline-flex;
-  align-items: center;
-  vertical-align: middle;
-  margin-left: 18px;
-}
-
-.avatar-stack__img,
-.avatar-stack__count {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 3px solid var(--blue);
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.avatar-stack__img:not(:first-child),
-.avatar-stack__count {
-  margin-left: -16px;
-}
-
-.avatar-stack__img {
-  background: var(--panel);
-}
-
-/* ---------- Stat card ---------- */
-.stat-card {
-  position: relative;
-  width: 150px;
-  height: 150px;
-  margin-top: 56px;
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 18px;
-  clip-path: path("M0,30 Q0,0 30,4 Q75,12 120,4 Q150,0 150,30 L150,118 Q150,150 120,144 Q75,134 30,144 Q0,150 0,118 Z");
-  filter: drop-shadow(0 14px 30px rgba(20, 40, 80, 0.18));
-}
-
-.stat-card__value {
-  color: var(--text);
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.stat-card__label {
-  margin-top: 8px;
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-/* ---------- Hero image ---------- */
-.hero-image {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3.4;
-}
-
-.hero-image__img {
-  width: 100%;
-  height: 116%;
-  object-fit: contain;
-  object-position: right center;
-  margin-left: auto;
+.hero__meter {
   display: block;
+  color: var(--white);
+  font-size: 18px;
 }
 
-/* ---------- Consultation badge ---------- */
-.badge {
-  position: absolute;
-  left: 24%;
-  bottom: 16%;
-  width: 124px;
-  height: 124px;
-  border-radius: 50%;
-  background: var(--lime);
-  display: grid;
-  place-items: center;
-  text-decoration: none;
-  transition: transform 0.3s ease;
+.hero__meter progress {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin-top: 8px;
+  overflow: hidden;
+  appearance: none;
+  border: 3px solid var(--white);
+  border-radius: 999px;
+  background: #8a6a2f;
 }
 
-.badge:hover {
-  transform: scale(1.05);
+.hero__meter progress::-webkit-progress-bar {
+  background: #8a6a2f;
 }
 
-.badge__text {
+.hero__meter progress::-webkit-progress-value {
+  background: var(--white);
+}
+
+.hero__meter progress::-moz-progress-bar {
+  background: var(--white);
+}
+
+.hero__status {
+  min-height: 24px;
+  margin-top: 8px;
+  color: var(--white);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.tooth {
+  position: relative;
+  width: min(100%, calc((100vh - 230px) * 400 / 440), 520px);
+  min-width: min(100%, 300px);
+  aspect-ratio: 400 / 440;
+  margin-inline: auto;
+  border-radius: 40px;
+  cursor: none;
+  /* Side to side brushes, up and down still scrolls the page on a phone */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tooth > * {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  animation: spin 14s linear infinite;
+  pointer-events: none;
 }
 
-.badge__text text {
-  fill: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+.face,
+.tooth__stars {
+  display: none;
 }
 
-.badge:hover .badge__text {
-  animation-play-state: paused;
+.tooth[data-mood="sad"] .face--sad,
+.tooth[data-mood="soso"] .face--soso,
+.tooth[data-mood="happy"] .face--happy,
+.tooth[data-mood="happy"] .tooth__stars {
+  display: block;
 }
 
-.badge__arrow {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
+.tooth[data-mood="happy"] {
+  cursor: default;
 }
 
-.badge__arrow svg {
-  width: 30px;
-  height: 30px;
-  transition: transform 0.3s ease;
+.tooth[data-mood="happy"] .face--happy,
+.tooth[data-mood="happy"] .tooth__stars {
+  animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  transform-origin: 50% 50%;
 }
 
-.badge:hover .badge__arrow svg {
-  transform: translate(2px, -2px);
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@keyframes pop {
+  from {
+    transform: scale(0.6);
   }
+}
+
+/* brush.js moves this: the bristles sit on the point being brushed */
+.tooth > .tooth__brush {
+  inset: 0 auto auto 0;
+  width: 55%;
+  height: 20%;
+  transform-origin: 20.5% 70%;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 880px) {
   .hero {
-    padding: 28px 28px 40px;
+    padding: 20px 28px 32px;
   }
   .navbar {
     flex-wrap: wrap;
-    gap: 14px 18px;
+    gap: 6px 12px;
   }
   .brand {
     margin-right: auto;
@@ -292,38 +243,53 @@
   .nav {
     order: 3;
     width: 100%;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 8px 22px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    justify-content: space-between;
+    gap: 0 14px;
   }
   .hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "words" "play" "controls";
+    gap: 14px;
+    margin-top: 12px;
   }
-  .avatar-stack {
-    display: flex;
-    margin-left: 0;
-    margin-top: 20px;
+  .hero__title {
+    font-size: clamp(32px, 9vw, 60px);
+  }
+  .hero__text {
+    display: none;
+  }
+  .hero__controls {
+    width: 100%;
+    margin-inline: auto;
+  }
+  .tooth {
+    width: min(100%, calc((100svh - 520px) * 400 / 440), 420px);
+    min-width: min(100%, 230px);
   }
 }
 
 @media (max-width: 480px) {
+  /* The same button stands under the tooth */
+  .hero .contacts-btn {
+    display: none;
+  }
   .hero {
-    padding: 22px 20px 32px;
+    padding: 14px 18px 24px;
     border-radius: 26px;
   }
-  .navbar {
-    gap: 14px 10px;
+  .nav {
+    gap: 0 6px;
   }
-  .brand__name {
-    font-size: 22px;
+  .nav__link {
+    font-size: 14.5px;
   }
   .contacts-btn {
     font-size: 15px;
     padding: 10px 14px;
   }
-  .contacts-btn__arrow {
-    display: none;
+  .hero__buttons .button {
+    flex: 1 1 130px;
+    padding-inline: 12px;
   }
 }

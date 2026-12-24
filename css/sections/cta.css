@@ -9,7 +9,7 @@
 
 .cta__panel {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 0;
   background: var(--surface);
   border-radius: 36px;
@@ -18,26 +18,12 @@
 
 /* Left intro — deep blue */
 .cta__intro {
-  background: linear-gradient(160deg, #3b6fb8, #2b5390);
+  background: var(--blue-deep);
   color: var(--white);
   padding: 64px 52px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-.cta__eyebrow {
-  display: inline-block;
-  align-self: flex-start;
-  background: var(--lime);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 7px 16px;
-  border-radius: 999px;
-  margin-bottom: 22px;
 }
 
 .cta__title {
@@ -118,11 +104,11 @@
   font-size: 15px;
   color: var(--text-body);
   background: var(--panel);
-  border: 1.5px solid transparent;
+  border: 1.5px solid var(--text-muted);
   border-radius: 14px;
   padding: 13px 16px;
   outline: none;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .cta__input::placeholder {
@@ -160,13 +146,12 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .cta__submit:hover {
   transform: translateY(-2px);
   background: #d4ff5e;
-  box-shadow: 0 14px 30px rgba(160, 200, 60, 0.4);
 }
 
 .cta__submit:active {
@@ -194,13 +179,49 @@
   font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
-  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.cta__result:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.cta__result:not(:empty) {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.cta__result ol {
+  margin: 10px 0 0 20px;
+  font-weight: 400;
+}
+
+.cta__result li {
+  margin-top: 6px;
+}
+
+.cta__error {
+  margin-top: 6px;
+  color: #b3261e;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+:root[data-theme="dark"] .cta__error {
+  color: #ffb4ab;
+}
+
+.cta__input[aria-invalid="true"] {
+  border-color: currentColor;
 }
 
 /* Responsive */
 @media (max-width: 880px) {
   .cta__panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .cta__intro {
     padding: 52px 36px;

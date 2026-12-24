@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmileLab — Services</title>
+  <title>Services | SmileLab (demo clinic)</title>
   <meta name="description" content="The twelve treatments offered by SmileLab, a fictional dental clinic used for a demo website." />
   <link rel="icon" href="assets/images/tooth.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/base/style.css" />
   <link rel="stylesheet" href="css/layout/page.css" />
   <link rel="stylesheet" href="css/sections/services.css" />
   <link rel="stylesheet" href="css/layout/footer.css" />
   <link rel="stylesheet" href="css/components/chatbot.css" />
-  <link rel="stylesheet" href="css/utilities/animations.css" />
+  <link rel="stylesheet" href="css/base/motion.css" />
   <link rel="stylesheet" href="css/base/theme.css" />
   <script>
     /* Default to light; only go dark if the user previously chose it.
@@ -31,7 +29,7 @@
 </head>
 <body>
   <a href="#content" class="skip-link">Skip to content</a>
-  <aside class="demo-note" aria-label="Demo notice">Demo website. SmileLab is not a real clinic: the dentists, reviews, results and numbers are made up.</aside>
+  <aside class="demo-note" aria-label="Demo notice">SmileLab is a made-up dental clinic. Its dentists, reviews and numbers are invented.</aside>
 
   <!-- ===== page header band ===== -->
   <header class="page-top">
@@ -67,10 +65,7 @@
       </button>
 
       <a href="index.html#book" class="contacts-btn">
-        <span>Contacts</span>
-        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <span>Book a visit</span>
       </a>
     </nav>
   </header>
@@ -78,10 +73,9 @@
   <main id="content" tabindex="-1">
   <section class="services">
     <div class="services__head">
-      <span class="services__eyebrow">Our Services</span>
-      <h1 class="services__title">Comprehensive dental care</h1>
+      <h1 class="services__title">Twelve treatments, in plain words</h1>
       <p class="services__subtitle">
-        From routine checkups to advanced restoration — everything your smile needs, under one roof.
+        Choose one and book a visit. If you are not sure, start with a checkup.
       </p>
     </div>
 
@@ -95,7 +89,7 @@
         </span>
         <h2 class="service-card__title">Teeth Whitening</h2>
         <p class="service-card__text">Brighten your smile by several shades with safe, professional-grade whitening.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Teeth%20Whitening#book" class="service-card__link" aria-label="Book a visit for Teeth Whitening">Book a visit</a>
       </article>
 
       <!-- Card 2 -->
@@ -106,8 +100,8 @@
           </svg>
         </span>
         <h2 class="service-card__title">Dental Implants</h2>
-        <p class="service-card__text">Permanent, natural-looking replacements for missing teeth that last a lifetime.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <p class="service-card__text">Permanent, natural-looking replacements for missing teeth that can last for decades.</p>
+        <a href="index.html?service=Dental%20Implants#book" class="service-card__link" aria-label="Book a visit for Dental Implants">Book a visit</a>
       </article>
 
       <!-- Card 3 -->
@@ -119,7 +113,7 @@
         </span>
         <h2 class="service-card__title">Orthodontics</h2>
         <p class="service-card__text">Straighten and align your teeth with modern braces and clear aligners.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Orthodontics#book" class="service-card__link" aria-label="Book a visit for Orthodontics">Book a visit</a>
       </article>
 
       <!-- Card 4 -->
@@ -131,7 +125,7 @@
         </span>
         <h2 class="service-card__title">Routine Checkups</h2>
         <p class="service-card__text">Preventive cleanings and exams to keep your teeth and gums healthy year-round.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Routine%20Checkups#book" class="service-card__link" aria-label="Book a visit for Routine Checkups">Book a visit</a>
       </article>
 
       <!-- Card 5 -->
@@ -144,7 +138,7 @@
         </span>
         <h2 class="service-card__title">Root Canal Therapy</h2>
         <p class="service-card__text">Pain-free treatment that saves infected teeth and relieves deep toothache.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Root%20Canal%20Therapy#book" class="service-card__link" aria-label="Book a visit for Root Canal Therapy">Book a visit</a>
       </article>
 
       <!-- Card 6 -->
@@ -156,7 +150,7 @@
         </span>
         <h2 class="service-card__title">Crowns &amp; Bridges</h2>
         <p class="service-card__text">Custom-fit restorations that rebuild damaged teeth and fill in the gaps.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Crowns%20and%20Bridges#book" class="service-card__link" aria-label="Book a visit for Crowns and Bridges">Book a visit</a>
       </article>
 
       <!-- Card 7 -->
@@ -169,7 +163,7 @@
         </span>
         <h2 class="service-card__title">Porcelain Veneers</h2>
         <p class="service-card__text">Thin, natural-looking shells that transform chipped or stained teeth.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Porcelain%20Veneers#book" class="service-card__link" aria-label="Book a visit for Porcelain Veneers">Book a visit</a>
       </article>
 
       <!-- Card 8 -->
@@ -182,7 +176,7 @@
         </span>
         <h2 class="service-card__title">Gum Disease Treatment</h2>
         <p class="service-card__text">Deep cleaning and therapy to stop gum disease and protect your smile.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Gum%20Disease%20Treatment#book" class="service-card__link" aria-label="Book a visit for Gum Disease Treatment">Book a visit</a>
       </article>
 
       <!-- Card 9 -->
@@ -196,7 +190,7 @@
         </span>
         <h2 class="service-card__title">Pediatric Dentistry</h2>
         <p class="service-card__text">Gentle, kid-friendly care that builds healthy habits from an early age.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Pediatric%20Dentistry#book" class="service-card__link" aria-label="Book a visit for Pediatric Dentistry">Book a visit</a>
       </article>
 
       <!-- Card 10 -->
@@ -209,7 +203,7 @@
         </span>
         <h2 class="service-card__title">Wisdom Tooth Removal</h2>
         <p class="service-card__text">Safe, comfortable extraction of problem wisdom teeth with quick recovery.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Wisdom%20Tooth%20Removal#book" class="service-card__link" aria-label="Book a visit for Wisdom Tooth Removal">Book a visit</a>
       </article>
 
       <!-- Card 11 -->
@@ -222,7 +216,7 @@
         </span>
         <h2 class="service-card__title">Dentures</h2>
         <p class="service-card__text">Comfortable, natural-looking full and partial dentures tailored to you.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <a href="index.html?service=Dentures#book" class="service-card__link" aria-label="Book a visit for Dentures">Book a visit</a>
       </article>
 
       <!-- Card 12 -->
@@ -233,8 +227,8 @@
           </svg>
         </span>
         <h2 class="service-card__title">Emergency Dental Care</h2>
-        <p class="service-card__text">Same-day urgent care for severe pain, broken teeth, and dental trauma.</p>
-        <a href="index.html#book" class="service-card__link">Book a visit →</a>
+        <p class="service-card__text">Severe pain, a broken tooth or a hit to the mouth.</p>
+        <a href="index.html#faq" class="service-card__link">What to do in an emergency</a>
       </article>
     </div>
   </section>
@@ -255,7 +249,7 @@
           SmileLab
         </a>
         <p class="footer__tagline">
-          Modern, gentle dental care — helping your whole family smile with confidence.
+          Gentle dental care for the whole family.
         </p>
       </div>
 
@@ -279,10 +273,10 @@
       <!-- Contact -->
       <div class="footer__col">
         <h2 class="footer__heading">Get in touch</h2>
-        <p class="footer__contact">123 Bright Avenue, Suite 200<br />Springfield</p>
-        <p class="footer__contact">(555) 123-4567</p>
+        <p class="footer__contact">12 Bright Avenue<br />Pune, India</p>
+        <p class="footer__contact">+91 00000 00000</p>
         <p class="footer__contact">hello@smilelab.example</p>
-        <p class="footer__hours">Mon–Fri 8am–6pm · Sat 9am–2pm</p>
+        <p class="footer__hours">Monday to Friday, 8 am to 6 pm<br />Saturday, 9 am to 2 pm</p>
       </div>
     </div>
 
@@ -352,7 +346,6 @@
     </button>
   </div>
 
-  <script src="js/utils/reveal.js" defer></script>
   <script src="js/components/replies.js" defer></script>
   <script src="js/components/chatbot.js" defer></script>
   <script src="js/core/theme.js" defer></script>

@@ -4,8 +4,7 @@
   margin: 0 auto;
   background: var(--surface);
   border-radius: 36px;
-  padding: 72px 56px;
-  min-height: calc(100vh - 64px);
+  padding: 56px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -16,19 +15,6 @@
   max-width: 620px;
   margin: 0 auto 56px;
   text-align: center;
-}
-
-.gallery__eyebrow {
-  display: inline-block;
-  background: var(--lime);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 7px 16px;
-  border-radius: 999px;
-  margin-bottom: 18px;
 }
 
 .gallery__title {
@@ -58,12 +44,11 @@
   background: var(--panel);
   border-radius: 24px;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease;
 }
 
 .ba-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(31, 63, 115, 0.14);
 }
 
 /* Before/After pair */
@@ -83,11 +68,11 @@
 }
 
 .ba-card__pane--before {
-  background: linear-gradient(150deg, #c7cfdb, #aab6c7);
+  background: #bcc6d4;
 }
 
 .ba-card__pane--after {
-  background: linear-gradient(150deg, #dff0c0, #bfe3c9);
+  background: #d3ebc0;
 }
 
 /* Each "before" is the same tooth drawing, stained, crooked or chipped */
@@ -125,10 +110,9 @@
   left: 12px;
   background: rgba(16, 19, 26, 0.62);
   color: var(--white);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   padding: 5px 11px;
   border-radius: 999px;
   backdrop-filter: blur(2px);

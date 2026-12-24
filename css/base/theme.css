@@ -32,11 +32,10 @@
   color: var(--lime);
 }
 
-/* The two bright-blue accent gradients (CTA intro panel, chatbot header)
-   would glow against the dark page — deepen them in dark mode. */
+/* These two blue panels are too bright next to the dark page. */
 :root[data-theme="dark"] .cta__intro,
 :root[data-theme="dark"] .chatbot__header {
-  background: linear-gradient(160deg, #1c3358, #13243f);
+  background: #1c3358;
 }
 
 /* ---------- Theme toggle button (sits in the navbar) ---------- */
@@ -74,7 +73,7 @@
 
 @media (max-width: 760px) {
   .theme-toggle {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
   }
 }
