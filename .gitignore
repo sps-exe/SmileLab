@@ -3,7 +3,6 @@
 **/.DS_Store
 
 # Editor / tooling
-.claude/
 .vscode/
 *.log
 
