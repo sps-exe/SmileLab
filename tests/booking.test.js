@@ -24,7 +24,7 @@ test("closing time, the year end and 29 February", () => {
   assert.match(date("2026-12-26", "2026-12-26", 14), /closed for today/);
   assert.equal(date("2027-01-01", "2026-12-31", 23), undefined);
   assert.equal(date("2028-02-29", "2028-02-28", 9), undefined);
-  assert.match(date("2206-12-24", "2026-12-24", 9), /within the next year/);
+  for (const far of ["2206-12-24", "20261-12-24"]) assert.match(date(far, "2026-12-24", 9), /within the next year/, far);
 });
 
 test("the day is counted in Pune, not where the visitor is", () => {

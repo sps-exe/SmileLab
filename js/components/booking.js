@@ -42,7 +42,7 @@ function checkBooking(request, { today, hour }) {
   if (!DENTISTS[request.service]) errors.service = "Choose a treatment, or \"Not sure yet\".";
   if (!request.date) errors.date = "Choose a day.";
   else if (request.date < today) errors.date = "This day has passed.";
-  else if (request.date > nextYear) errors.date = "Choose a day within the next year.";
+  else if (request.date.length > 10 || request.date > nextYear) errors.date = "Choose a day within the next year.";
   else if (dayOf(request.date) === 0) errors.date = "We are closed on Sundays. Choose Monday to Saturday.";
   else if (request.date === today && hour >= (dayOf(today) === 6 ? 14 : 18)) errors.date = "We have closed for today. Choose another day.";
   return errors;
