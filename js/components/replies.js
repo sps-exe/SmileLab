@@ -5,7 +5,7 @@ const REPLIES = [
     "Comfort comes first: we use gentle techniques and modern anesthesia, and most visits are close to pain-free.",
   ],
   [
-    /\b(pain|painful|toothache|emergency|emergencies|urgent|broken|broke|bleeding|swollen|swelling|hurts?|hurting)\b/,
+    /\b(pain|painful|toothache|emergency|emergencies|urgent|broken|broke|bleeding|swollen|swelling|hurts?|hurting|ache|aches|aching|sore|knocked|chipped|cracked)\b/,
     "I'm sorry to hear that. SmileLab is a demo and can't treat you, so if this is real, please contact a local dentist or emergency service now.",
   ],
   [

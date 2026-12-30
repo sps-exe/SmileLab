@@ -293,3 +293,9 @@
     padding-inline: 12px;
   }
 }
+
+/* The narrowest phones: keep the whole menu on one line. */
+@media (max-width: 359px) {
+  .nav { column-gap: 0; }
+  .nav__link { font-size: 12.5px; padding-inline: 2px; }
+}

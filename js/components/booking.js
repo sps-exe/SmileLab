@@ -74,8 +74,18 @@ if (typeof document !== "undefined") {
     }
 
     function choose(service) {
-      if (DENTISTS[service]) fields.service.value = service;
+      if (!DENTISTS[service]) return;
+      fields.service.value = service;
+      setError("service", "");
     }
+
+    // Services links straight to the emergency answer, which starts closed.
+    function openLinkedAnswer() {
+      const answer = location.hash === "#faq-emergency" && document.getElementById("faq-emergency");
+      if (answer) answer.open = true;
+    }
+    openLinkedAnswer();
+    addEventListener("hashchange", openLinkedAnswer);
 
     fields.date.min = clinicNow().today;
     choose(new URLSearchParams(location.search).get("service"));
@@ -84,6 +94,8 @@ if (typeof document !== "undefined") {
         event.preventDefault();
         choose(link.dataset.service);
         location.hash = "book";
+        // The hash may already be #book, and then changing it does not scroll.
+        document.getElementById("book").scrollIntoView();
       });
     });
 

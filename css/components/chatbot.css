@@ -366,3 +366,10 @@
     bottom: 74px;
   }
 }
+
+/* A phone on its side: leave room for the messages. */
+@media (max-height: 500px) {
+  .chatbot__header { padding: 8px 14px; }
+  .chatbot__quick { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
+  .chatbot__quick > * { flex: none; }
+}

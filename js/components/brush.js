@@ -48,7 +48,7 @@ if (typeof document !== "undefined") {
     const spots = makeSpots((x, y) => paint.isPointInPath(shape, x, y));
     const START = { x: 330, y: 330 };
 
-    let at, done, brushed, lastRub, timer;
+    let at, done, brushed, lastRub, timer, helped;
 
     function drawStain() {
       paint.setTransform(1, 0, 0, 1, 0, 0);
@@ -122,15 +122,17 @@ if (typeof document !== "undefined") {
       document.getElementById("brushSpots").textContent =
         "The yellow film was " + spots.length + " small spots. The brush touched " + rubbed + " of them. At 90% we let the last " +
         (spots.length - rubbed) + " fall off, so nobody has to hunt for crumbs.";
+      // The button's time is not the visitor's brushing time.
       document.getElementById("brushTime").textContent =
-        "This tooth took " + seconds + (seconds === 1 ? " second" : " seconds") +
-        ". Dentists advise two minutes, twice a day. Shared over 28 teeth, that is about 4 seconds for each tooth.";
+        (helped ? "" : "This tooth took " + seconds + (seconds === 1 ? " second" : " seconds") + ". ") +
+        "Dentists advise two minutes, twice a day. Shared over 28 teeth, that is about 4 seconds for each tooth.";
     }
 
     function reset() {
       stopAuto();
       done = false;
       brushed = 0;
+      helped = false;
       lastRub = -Infinity;
       for (const spot of spots) spot.gone = false;
       auto.textContent = "Brush it for me";
@@ -148,6 +150,7 @@ if (typeof document !== "undefined") {
 
     // Side to side, top to bottom, the way the button promises.
     function brushAlone() {
+      helped = true;
       const path = [];
       for (let y = 50, left = true; y < 430; y += 34, left = !left) path.push({ x: left ? 80 : 320, y: y }, { x: left ? 320 : 80, y: y });
       const points = path.flatMap((point, i) => strokePoints(path[i - 1] || at, point));
