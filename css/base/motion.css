@@ -16,3 +16,18 @@ html {
     transition-delay: 0s !important;
   }
 }
+
+/* Scroll movement. Plain CSS: it stays still for anyone who has animations switched off, and in browsers without it. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html, body { overflow-x: clip; }
+    body::after { content: ''; position: fixed; z-index: 60; pointer-events: none; top: 0; left: 0; height: 7px; width: 100%; transform-origin: left; background: linear-gradient(90deg,#19b5a5 80%,#bff4ee,#fff); animation: scroll-mark linear both; animation-timeline: scroll(root); }
+    [class$="__head"], #brushingTitle { animation: scroll-left linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .brushing__steps > li, .services__grid > *, .process__grid > *, .gallery__grid > *, .reviews__grid > * { animation: scroll-pop linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .faq__list > * { animation: scroll-right linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+}
+@keyframes scroll-mark { from { transform: scaleX(0); } }
+@keyframes scroll-left { from { opacity: 0; translate: -16vw 0; rotate: -3deg; } }
+@keyframes scroll-pop { from { opacity: 0; scale: 0.55; rotate: -6deg; } }
+@keyframes scroll-right { from { opacity: 0; translate: 16vw 0; rotate: 3deg; } }
